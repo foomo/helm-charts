@@ -177,6 +177,36 @@ entries:
         - name: Pinniped Chart Source
           url: https://github.com/bitnami/charts/tree/main/bitnami/pinniped/
     apiVersion: v2
+    appVersion: 0.6.15
+    created: "2026-12-04T12:24:57.829210123Z"
+    dependencies:
+    - alias: pinniped
+      condition: pinniped.enabled
+      name: pinniped
+      repository: oci://registry-1.docker.io/bitnamicharts
+      version: 2.4.23
+    description: Secure infrastructure access
+    digest: 2be05688fcd0b628ac765617d98a3528a03528b670db34c4f6ada5f58b4956b2
+    home: https://www.foomo.org
+    icon: https://avatars.githubusercontent.com/u/889755?s=200&v=4
+    keywords:
+    - foomo
+    - pinniped
+    - cloudflared
+    name: beam
+    sources:
+    - https://github.com/foomo/helm-charts
+    type: application
+    urls:
+    - https://github.com/foomo/helm-charts/releases/download/beam-0.6.15/beam-0.6.15.tgz
+    version: 0.6.15
+  - annotations:
+      artifacthub.io/links: |
+        - name: Chart Source
+          url: https://github.com/foomo/helm-chartstree/main/charts/beam
+        - name: Pinniped Chart Source
+          url: https://github.com/bitnami/charts/tree/main/bitnami/pinniped/
+    apiVersion: v2
     appVersion: 0.6.14
     created: "2026-11-19T20:28:36.330988224Z"
     dependencies:
@@ -2392,6 +2422,32 @@ entries:
         - name: GTM Changelog
           url: https://developers.google.com/tag-platform/tag-manager/server-side/release-notes
     apiVersion: v2
+    appVersion: 4.7.1
+    created: "2026-12-04T12:24:57.983038754Z"
+    description: Helm chart for the Sesamy GTM tagging & preview service.
+    digest: f9d5bfde56c58c1f804898a02db669db211c9ffbb9d026341e1da58317b44a47
+    home: https://www.foomo.org
+    icon: https://avatars.githubusercontent.com/u/889755?s=200&v=4
+    keywords:
+    - foomo
+    - sesamy
+    - google-tag
+    - gtm-server-side
+    - google-tag-manager
+    name: sesamy-gtm
+    sources:
+    - https://github.com/foomo/helm-charts
+    type: application
+    urls:
+    - https://github.com/foomo/helm-charts/releases/download/sesamy-gtm-0.7.1/sesamy-gtm-0.7.1.tgz
+    version: 0.7.1
+  - annotations:
+      artifacthub.io/links: |
+        - name: Chart Source
+          url: https://github.com/foomo/helm-charts/tree/main/charts/sesamy-gtm
+        - name: GTM Changelog
+          url: https://developers.google.com/tag-platform/tag-manager/server-side/release-notes
+    apiVersion: v2
     appVersion: 4.7.0
     created: "2026-11-19T20:28:36.782993003Z"
     description: Helm chart for the Sesamy GTM tagging & preview service.
@@ -3739,6 +3795,31 @@ entries:
     type: application
     urls:
     - https://github.com/foomo/helm-charts/releases/download/squadron-cronjob-0.1.0/squadron-cronjob-0.1.0.tgz
+    version: 0.1.0
+  squadron-keel-cli:
+  - annotations:
+      artifacthub.io/links: |
+        - name: Chart Source
+          url: https://github.com/foomo/helm-charts/tree/main/charts/squadron-keel-cli
+    apiVersion: v2
+    appVersion: 0.1.0
+    created: "2026-12-04T12:24:58.130080069Z"
+    description: Squadron Keel CLI Chart, runs one keel.CLI image as deployments,
+      statefulsets, cronjobs and helm hook jobs with shared config
+    digest: d2428e6e2e8b32e8c45d8bfbcfcd2ba79d1ab8a4a28a5038f468f40302ed86b5
+    home: https://www.foomo.org
+    icon: https://avatars.githubusercontent.com/u/889755?s=200&v=4
+    keywords:
+    - foomo
+    - foomo-keel
+    - foomo-squadron
+    name: squadron-keel-cli
+    sources:
+    - https://github.com/foomo/helm-charts
+    - https://github.com/foomo/keel
+    type: application
+    urls:
+    - https://github.com/foomo/helm-charts/releases/download/squadron-keel-cli-0.1.0/squadron-keel-cli-0.1.0.tgz
     version: 0.1.0
   squadron-keel-cronjob:
   - annotations:
@@ -6526,4 +6607,4 @@ entries:
     urls:
     - https://github.com/foomo/helm-charts/releases/download/squadron-server-0.1.0/squadron-server-0.1.0.tgz
     version: 0.1.0
-generated: "2026-11-19T20:28:37.560751039Z"
+generated: "2026-12-04T12:24:58.131417926Z"
