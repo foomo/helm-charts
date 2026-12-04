@@ -22,7 +22,7 @@ The app builds one image with [`keel.CLI`](https://github.com/foomo/keel/tree/ma
 | `configMaps`, `secrets`, `serviceAccounts`, `persistentVolumeClaims`, `networkPolicies`, `httpRoutes`, `ingresses` | One resource per key |
 | `extraObjects` | Raw manifests |
 
-Resources are named `<fullname>-<key>`; set `fullnameOverride` on an entry to change it. Values in entries are rendered with `tpl`, so reference other resources by name, e.g. `'{{"{{"}} include "keel.fullname" . {{"}}"}}-db'`. A literal `{{"{{"}}` in a value must be escaped.
+Resources are named `<fullname>-<key>`; set `fullnameOverride` on an entry to change it. Strings in entries are rendered with `tpl`, so reference other resources by name, e.g. `'{{"{{"}} include "keel.fullname" . {{"}}"}}-db'`. A literal `{{"{{"}}` in a value must be escaped, except in `data`, `stringData` and `binaryData` of `configMaps` and `secrets`, which are not rendered.
 
 ## Sharing config
 
@@ -51,8 +51,10 @@ cronJobs:
 
 - Maps merge deeply, lists replace. List-shaped fields are maps keyed by name: `env`, `envFrom`, `ports`, `volumes`, `volumeMounts`, `initContainers`, `sidecars`, `volumeClaimTemplates`, `service.ports`.
 - Remove an inherited map entry with `enabled: false`, e.g. `env: {LOG_MODE: {enabled: false}}`. A `null` entry is skipped too.
-- `env` values are strings, numbers or `{valueFrom: ...}`. `volumeMounts` values are a mount path or a volumeMount object.
-- `initContainers` and `sidecars` run the chart image with args `[<name>]` and inherit the workload's `env`, `envFrom`, `volumeMounts`, `securityContext` and `image`. Sidecars are native sidecars (Kubernetes 1.29+); keel's sidecar moves its healthz port off 9400 itself.
+- `env` values are strings, numbers or `{valueFrom: ...}`. `envFrom` values are an envFrom object or a Secret name. `volumeMounts` values are a mount path or a volumeMount object.
+- `initContainers` and `sidecars` run the chart image with args `[<name>]` and inherit the workload's `env`, `envFrom`, `volumeMounts` and `securityContext`. They do not inherit the workload's `image`. Set `image` (and `inherit: false`) for a container from another image; it then gets no default args.
+- Sidecars are native sidecars (Kubernetes 1.29+). They do not inherit `SERVICE_*` env vars, so keel does not start the main container's services on the same ports again. The sidecar code must move its healthz port off 9400, e.g. `service.DefaultHTTPHealthzAddr = ":9401"`.
+- A workload with its own `image` also gets no default args.
 
 ## Overriding manifests
 
@@ -77,7 +79,7 @@ Helm runs `pre-*` hooks before it creates or updates regular resources: a `pre-i
 
 Prefer secrets managed outside the release (e.g. External Secrets) and reference them with `envFrom` or `volumes`. If the chart must manage them, set `hook: true` on the `configMaps` or `secrets` entry. It is then created as a `pre-install,pre-upgrade,pre-rollback` hook with weight `-10`, before the jobs. Note:
 
-- Helm does not delete hook resources on `helm uninstall`.
+- Helm does not track hook resources: `helm uninstall` and removing the entry from values do not delete them.
 - Set `hook` on new resources only. Toggling it on an existing resource moves it between release-managed and hook-managed, and Helm may delete it during that upgrade.
 
 Pod templates carry a `checksum/config` annotation over all chart-managed configMaps and secrets, so workloads restart when they change.

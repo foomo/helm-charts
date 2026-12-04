@@ -44,7 +44,8 @@ Common labels
 app.kubernetes.io/instance: {{ .Release.Name }}
 app.kubernetes.io/managed-by: {{ .Release.Service }}
 {{- with .Values.image.tag }}
-app.kubernetes.io/version: {{ . | quote }}
+{{- $v := regexReplaceAll "[^-A-Za-z0-9_.]" (toString .) "_" | trunc 63 }}
+app.kubernetes.io/version: {{ regexReplaceAll "^[^A-Za-z0-9]+|[^A-Za-z0-9]+$" $v "" | quote }}
 {{- end }}
 helm.sh/chart: {{ include "keel.chart" . }}
 {{- end }}
@@ -147,6 +148,7 @@ Args (list): map, keys...
 {{/*
 Render a map keyed by name as a sorted list, skipping null values and `enabled: false`
 Args (dict): items, mode (env, envFrom, port, servicePort, volume, volumeMount, claim)
+A non-map envFrom value is a Secret name.
 */}}
 {{- define "keel.list" }}
 {{- $mode := .mode }}
@@ -164,6 +166,10 @@ Args (dict): items, mode (env, envFrom, port, servicePort, volume, volumeMount, 
 {{- $_ := set $item "value" (include "keel.string" $item.value) }}
 {{- end }}
 {{- $_ := set $item "name" $name }}
+{{- else if eq $mode "envFrom" }}
+{{- if not (kindIs "map" $v) }}
+{{- $item = dict "secretRef" (dict "name" (toString $v)) }}
+{{- end }}
 {{- else if eq $mode "port" }}
 {{- if not (kindIs "map" $v) }}
 {{- $item = dict "containerPort" $v }}
@@ -260,7 +266,7 @@ Context: entry context (see keel.render)
 {{- if or .Values.configMaps .Values.secrets }}
 {{- $_ := set $annotations "checksum/config" (toJson (list .Values.configMaps .Values.secrets) | sha256sum | trunc 16) }}
 {{- end }}
-{{- $inherit := pick $spec "image" "imagePullPolicy" "env" "envFrom" "volumeMounts" "securityContext" "workingDir" }}
+{{- $inherit := pick $spec "imagePullPolicy" "env" "envFrom" "volumeMounts" "securityContext" "workingDir" }}
 metadata:
   labels: {{- toYaml (merge (deepCopy ($spec.podLabels | default dict)) (include "keel.selectorLabels" . | fromYaml) (include "keel.labels" . | fromYaml)) | nindent 4 }}
   {{- with $annotations }}
@@ -294,6 +300,12 @@ spec:
   {{- if and (not (kindIs "invalid" $v)) (include "keel.enabled" $v) }}
   {{- $v = ternary $v (dict) (kindIs "map" $v) }}
   {{- $base := ternary (dict) (deepCopy $inherit) (and (hasKey $v "inherit") (not $v.inherit)) }}
+  {{- /* keel turns its services on by SERVICE_*_ENABLED; inherited, the sidecar would bind the main container's ports */ -}}
+  {{- range $k, $_ := ($base.env | default dict) }}
+  {{- if hasPrefix "SERVICE_" $k }}
+  {{- $_ := unset $base.env $k }}
+  {{- end }}
+  {{- end }}
   {{- $init = print $init (include "keel.container" (dict "ctx" $ "name" $name "sidecar" true "c" (mergeOverwrite $base (omit $v "enabled" "inherit")))) }}
   {{- end }}
   {{- end }}
@@ -307,8 +319,38 @@ spec:
 {{- end }}
 
 {{/*
+Render every string in a value with tpl, recursively; keys in `skip` are kept as they are (top level only).
+Output: JSON `{"v": <value>}`
+Args (dict): ctx, v, skip (list)
+*/}}
+{{- define "keel.tplValue" }}
+{{- $v := .v }}
+{{- if and (kindIs "string" $v) (contains "{{" $v) }}
+{{- $v = tpl $v .ctx }}
+{{- else if kindIs "map" $v }}
+{{- $out := dict }}
+{{- range $k, $x := $v }}
+{{- if has $k ($.skip | default list) }}
+{{- $_ := set $out $k $x }}
+{{- else }}
+{{- $_ := set $out $k (get (include "keel.tplValue" (dict "ctx" $.ctx "v" $x) | fromJson) "v") }}
+{{- end }}
+{{- end }}
+{{- $v = $out }}
+{{- else if kindIs "slice" $v }}
+{{- $out := list }}
+{{- range $v }}
+{{- $out = append $out (get (include "keel.tplValue" (dict "ctx" $.ctx "v" .) | fromJson) "v") }}
+{{- end }}
+{{- $v = $out }}
+{{- end }}
+{{- toJson (dict "v" $v) }}
+{{- end }}
+
+{{/*
 Render one manifest per enabled entry of `.Values.<kind>`.
-The entry is merged over `defaults.all` (workloads only) and `defaults.<kind>`, rendered with tpl,
+The entry is merged over `defaults.all` (workloads only) and `defaults.<kind>`, its strings rendered with tpl
+(except configMap and secret data),
 then loaded from files/<file> and overridden by the entry's (or sub block's) `merge` and `patch`.
 Args (dict): ctx (root), kind, file, workload (bool), sub (optional key of a sub block that must be enabled, e.g. service)
 */}}
@@ -324,8 +366,8 @@ Args (dict): ctx (root), kind, file, workload (bool), sub (optional key of a sub
 {{- end }}
 {{- $spec = mergeOverwrite $spec (deepCopy (index $defaults $args.kind | default dict)) (deepCopy $entry) }}
 {{- $ctx := merge (dict "key" $key "kind" $args.kind) (deepCopy $root) }}
-{{- /* trailing newline keeps a final block scalar intact */ -}}
-{{- $spec = tpl (printf "%s\n" (toYaml $spec)) $ctx | fromYaml }}
+{{- $skip := ternary (list "data" "stringData" "binaryData") (list) (has $args.kind (list "configMaps" "secrets")) }}
+{{- $spec = get (include "keel.tplValue" (dict "ctx" $ctx "v" $spec "skip" $skip) | fromJson) "v" }}
 {{- $_ := set $ctx "spec" $spec }}
 {{- $target := $spec }}
 {{- if $args.sub }}

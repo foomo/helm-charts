@@ -13,6 +13,7 @@ Requires `github.com/foomo/keel` with `keel.CLI` (keel PR #336).
 3. Register helm hook work (migrations) as named commands too, e.g. `migrate`. Name commands after what they do, not after the hook.
 4. Optional: `cli.AddInit(...)` for an init container, `cli.AddSidecar(...)` for a native sidecar. The sidecar must move its healthz port off 9400 (`service.DefaultHTTPHealthzAddr = ":9401"`).
 5. Build one image. Check: `<binary> --help` lists every command; `<binary>` without args runs the server.
+6. The chart passes the entry key as command: `deployments.<key>` runs `<binary> <key>`. Name the deployment entry after the server command, normally `server`. For another key, set `args: [server]` or `args: []` (no args runs the default command).
 
 ## 2. Squadron: merge units
 
