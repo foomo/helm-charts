@@ -1,0 +1,13 @@
+{{- $annotations := merge (deepCopy (.spec.annotations | default dict)) (dict
+  "helm.sh/hook" (join "," (required (printf "jobs.%s.hooks is required" .key) .spec.hooks))
+  "helm.sh/hook-weight" (include "keel.string" (.spec.weight | default 0))
+  "helm.sh/hook-delete-policy" (.spec.deletePolicy | default "before-hook-creation")
+) }}
+apiVersion: batch/v1
+kind: Job
+metadata: {{- include "keel.metadata" (dict "ctx" . "annotations" $annotations) | nindent 2 }}
+spec:
+  {{- with include "keel.pick" (list .spec "backoffLimit" "activeDeadlineSeconds" "ttlSecondsAfterFinished" "parallelism" "completions" "podFailurePolicy") }}
+  {{- . | nindent 2 }}
+  {{- end }}
+  template: {{- include "keel.podTemplate" . | nindent 4 }}

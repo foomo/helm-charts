@@ -1,0 +1,95 @@
+{{ template "chart.header" . }}
+{{ template "chart.deprecationWarning" . }}
+
+{{ template "chart.badgesSection" . }}
+
+{{ template "chart.description" . }}
+
+{{ template "chart.homepageLine" . }}
+
+Replaces `squadron-keel-server` and `squadron-keel-cronjob`, see [MIGRATION.md](MIGRATION.md).
+
+## Concept
+
+The app builds one image with [`keel.CLI`](https://github.com/foomo/keel/tree/main/examples/cli). Every workload of a release runs this image, and the **entry key is the keel command**: `deployments.server` runs `args: [server]`, `cronJobs.reindex` runs `args: [reindex]`. Set `args` to change it, `args: []` to fall back to `KEEL_COMMAND` or the default command.
+
+| Values | Renders |
+|---|---|
+| `deployments.<cmd>` | Deployment, plus `service`, `autoscaling`, `podDisruptionBudget`, `serviceMonitor` sub blocks |
+| `statefulSets.<cmd>` | StatefulSet with `volumeClaimTemplates`, plus the same sub blocks |
+| `cronJobs.<cmd>` | CronJob, `schedule` required |
+| `jobs.<cmd>` | Helm hook Job, `hooks` required, e.g. `[pre-install, pre-upgrade]` |
+| `configMaps`, `secrets`, `serviceAccounts`, `persistentVolumeClaims`, `networkPolicies`, `httpRoutes`, `ingresses` | One resource per key |
+| `extraObjects` | Raw manifests |
+
+Resources are named `<fullname>-<key>`; set `fullnameOverride` on an entry to change it. Values in entries are rendered with `tpl`, so reference other resources by name, e.g. `'{{"{{"}} include "keel.fullname" . {{"}}"}}-db'`. A literal `{{"{{"}}` in a value must be escaped.
+
+## Sharing config
+
+Each workload entry is merged over `defaults.all` and `defaults.<kind>`, entry wins:
+
+```yaml
+defaults:
+  all:                     # every workload
+    env:
+      DB_HOST: postgres
+    envFrom:
+      app: {secretRef: {name: app}}
+  cronJobs:                # every cronjob
+    resources: {requests: {cpu: 50m}}
+deployments:
+  server:
+    ports: {http: 8080}
+    service:
+      ports: {http: 8080}
+cronJobs:
+  reindex:
+    schedule: '0 3 * * *'
+    env:
+      LOG_LEVEL: debug     # overrides only this env var
+```
+
+- Maps merge deeply, lists replace. List-shaped fields are maps keyed by name: `env`, `envFrom`, `ports`, `volumes`, `volumeMounts`, `initContainers`, `sidecars`, `volumeClaimTemplates`, `service.ports`.
+- Remove an inherited map entry with `enabled: false`, e.g. `env: {LOG_MODE: {enabled: false}}`. A `null` entry is skipped too.
+- `env` values are strings, numbers or `{valueFrom: ...}`. `volumeMounts` values are a mount path or a volumeMount object.
+- `initContainers` and `sidecars` run the chart image with args `[<name>]` and inherit the workload's `env`, `envFrom`, `volumeMounts`, `securityContext` and `image`. Sidecars are native sidecars (Kubernetes 1.29+); keel's sidecar moves its healthz port off 9400 itself.
+
+## Overriding manifests
+
+Anything the values do not cover is set per entry with `merge` (deep map merge) and `patch` (RFC 6902 JSON patch) on the rendered manifest. Sub blocks (`service`, `autoscaling`, `podDisruptionBudget`, `serviceMonitor`) have their own `merge` and `patch`.
+
+```yaml
+jobs:
+  migrate:
+    hooks: [pre-install, pre-upgrade]
+    merge:
+      spec:
+        activeDeadlineSeconds: 600
+    patch:
+      - op: add
+        path: /spec/template/spec/containers/0/env/-
+        value: {name: MIGRATE_LOCK, value: "true"}
+```
+
+## Secrets and ConfigMaps in hook jobs
+
+Helm runs `pre-*` hooks before it creates or updates regular resources: a `pre-install` job finds no chart-managed ConfigMap or Secret, a `pre-upgrade` job sees the previous values.
+
+Prefer secrets managed outside the release (e.g. External Secrets) and reference them with `envFrom` or `volumes`. If the chart must manage them, set `hook: true` on the `configMaps` or `secrets` entry. It is then created as a `pre-install,pre-upgrade,pre-rollback` hook with weight `-10`, before the jobs. Note:
+
+- Helm does not delete hook resources on `helm uninstall`.
+- Set `hook` on new resources only. Toggling it on an existing resource moves it between release-managed and hook-managed, and Helm may delete it during that upgrade.
+
+Pod templates carry a `checksum/config` annotation over all chart-managed configMaps and secrets, so workloads restart when they change.
+
+## Labels
+
+Workload pods are selected by `app.kubernetes.io/name: <resource name>` and `app.kubernetes.io/instance: <release>`. Override with `selectorLabels` on the entry, e.g. to keep the selector of an existing Deployment. Keys of `deployments` and `statefulSets` must not repeat in any other workload kind.
+
+{{ template "chart.maintainersSection" . }}
+
+{{ template "chart.sourcesSection" . }}
+
+{{ template "chart.requirementsSection" . }}
+
+{{ template "chart.valuesSection" . }}

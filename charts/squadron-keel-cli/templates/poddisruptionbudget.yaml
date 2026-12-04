@@ -1,0 +1,2 @@
+{{- include "keel.render" (dict "ctx" $ "kind" "deployments" "file" "poddisruptionbudget.yaml" "workload" true "sub" "podDisruptionBudget") }}
+{{- include "keel.render" (dict "ctx" $ "kind" "statefulSets" "file" "poddisruptionbudget.yaml" "workload" true "sub" "podDisruptionBudget") }}

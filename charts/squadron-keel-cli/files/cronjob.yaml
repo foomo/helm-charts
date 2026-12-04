@@ -1,0 +1,16 @@
+apiVersion: batch/v1
+kind: CronJob
+metadata: {{- include "keel.metadata" (dict "ctx" . "annotations" .spec.annotations) | nindent 2 }}
+spec:
+  schedule: {{ required (printf "cronJobs.%s.schedule is required" .key) .spec.schedule | quote }}
+  {{- with include "keel.pick" (list .spec "timeZone" "concurrencyPolicy" "successfulJobsHistoryLimit" "failedJobsHistoryLimit" "startingDeadlineSeconds" "suspend") }}
+  {{- . | nindent 2 }}
+  {{- end }}
+  jobTemplate:
+    metadata:
+      labels: {{- include "keel.resourceLabels" . | nindent 8 }}
+    spec:
+      {{- with include "keel.pick" (list .spec "backoffLimit" "activeDeadlineSeconds" "ttlSecondsAfterFinished" "parallelism" "completions" "podFailurePolicy") }}
+      {{- . | nindent 6 }}
+      {{- end }}
+      template: {{- include "keel.podTemplate" . | nindent 8 }}

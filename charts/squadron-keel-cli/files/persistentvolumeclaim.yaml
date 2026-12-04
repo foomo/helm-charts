@@ -1,0 +1,5 @@
+{{- $spec := omit .spec "enabled" "merge" "patch" "labels" "annotations" "fullnameOverride" }}
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata: {{- include "keel.metadata" (dict "ctx" . "annotations" .spec.annotations) | nindent 2 }}
+spec: {{- toYaml $spec | nindent 2 }}

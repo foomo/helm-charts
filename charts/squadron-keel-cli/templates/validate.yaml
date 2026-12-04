@@ -1,0 +1,18 @@
+{{- if not .Values.image.repository }}
+{{- fail "Required `.Values.image.repository` not set" }}
+{{- end }}
+{{- if not .Values.image.tag }}
+{{- fail "Required `.Values.image.tag` not set" }}
+{{- end }}
+{{- /* deployments and statefulSets select pods by resource name, so their keys must not repeat across workload kinds */ -}}
+{{- $seen := dict }}
+{{- range $kind := list "deployments" "statefulSets" "cronJobs" "jobs" }}
+{{- range $key, $_ := (index $.Values $kind | default dict) }}
+{{- with get $seen $key }}
+{{- if or (has . (list "deployments" "statefulSets")) (has $kind (list "deployments" "statefulSets")) }}
+{{- fail (printf "key %q is used by %s and %s, use distinct keys" $key . $kind) }}
+{{- end }}
+{{- end }}
+{{- $_ := set $seen $key $kind }}
+{{- end }}
+{{- end }}

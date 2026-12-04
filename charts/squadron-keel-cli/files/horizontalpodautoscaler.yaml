@@ -1,0 +1,34 @@
+{{- $a := .spec.autoscaling }}
+apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata: {{- include "keel.metadata" (dict "ctx" . "annotations" $a.annotations) | nindent 2 }}
+spec:
+  scaleTargetRef:
+    apiVersion: apps/v1
+    kind: {{ ternary "Deployment" "StatefulSet" (eq .kind "deployments") }}
+    name: {{ include "keel.resourceName" . }}
+  minReplicas: {{ $a.minReplicas | default 1 }}
+  maxReplicas: {{ required (printf "%s.%s.autoscaling.maxReplicas is required" .kind .key) $a.maxReplicas }}
+  metrics:
+    {{- with $a.targetCPU }}
+    - type: Resource
+      resource:
+        name: cpu
+        target:
+          type: Utilization
+          averageUtilization: {{ . }}
+    {{- end }}
+    {{- with $a.targetMemory }}
+    - type: Resource
+      resource:
+        name: memory
+        target:
+          type: Utilization
+          averageUtilization: {{ . }}
+    {{- end }}
+    {{- with $a.metrics }}
+    {{- toYaml . | nindent 4 }}
+    {{- end }}
+  {{- with $a.behavior }}
+  behavior: {{- toYaml . | nindent 4 }}
+  {{- end }}

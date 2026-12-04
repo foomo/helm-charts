@@ -1,0 +1,2 @@
+{{- include "keel.render" (dict "ctx" $ "kind" "deployments" "file" "servicemonitor.yaml" "workload" true "sub" "serviceMonitor") }}
+{{- include "keel.render" (dict "ctx" $ "kind" "statefulSets" "file" "servicemonitor.yaml" "workload" true "sub" "serviceMonitor") }}

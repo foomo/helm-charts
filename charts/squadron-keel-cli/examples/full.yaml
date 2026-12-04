@@ -1,0 +1,92 @@
+image:
+  repository: foomo/app
+  tag: v1.0.0
+defaults:
+  all:
+    env:
+      DB_HOST: postgres
+    envFrom:
+      app:
+        secretRef:
+          name: app-external
+    initContainers:
+      init: {}
+deployments:
+  server:
+    ports:
+      http: 8080
+    service:
+      ports:
+        http: 8080
+    resources:
+      requests: {cpu: 100m, memory: 128Mi}
+    sidecars:
+      sidecar:
+        startupProbe:
+          httpGet: {path: /healthz/startup, port: 9401}
+    autoscaling:
+      enabled: true
+      maxReplicas: 5
+      targetCPU: 75
+    podDisruptionBudget:
+      enabled: true
+      maxUnavailable: 1
+    serviceMonitor:
+      enabled: true
+statefulSets:
+  worker:
+    service:
+      clusterIP: None
+    volumeClaimTemplates:
+      data:
+        accessModes: [ReadWriteOnce]
+        resources: {requests: {storage: 1Gi}}
+    volumeMounts:
+      data: /var/lib/worker
+cronJobs:
+  reindex:
+    schedule: '0 3 * * *'
+    env:
+      LOG_LEVEL: debug
+      BATCH_SIZE: 1000000
+    initContainers:
+      init:
+        enabled: false
+jobs:
+  migrate:
+    hooks: [pre-install, pre-upgrade]
+    initContainers:
+      init:
+        enabled: false
+    merge:
+      spec:
+        activeDeadlineSeconds: 600
+    patch:
+      - op: add
+        path: /metadata/labels/foo
+        value: bar
+configMaps:
+  config:
+    data:
+      config.yaml: |
+        foo: bar
+secrets:
+  db:
+    hook: true
+    stringData:
+      PASSWORD: secret
+networkPolicies:
+  default:
+    policyTypes: [Ingress]
+    ingress:
+      - from:
+          - podSelector: {}
+httpRoutes:
+  web:
+    parentRefs:
+      - name: gateway
+    hostnames: [example.com]
+    rules:
+      - backendRefs:
+          - name: '{{ include "keel.fullname" . }}-server'
+            port: 8080

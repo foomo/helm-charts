@@ -1,0 +1,8 @@
+{{- $spec := omit .spec "enabled" "merge" "patch" "labels" "annotations" "fullnameOverride" }}
+{{- if not (hasKey $spec "podSelector") }}
+{{- $_ := set $spec "podSelector" (dict "matchLabels" (dict "app.kubernetes.io/instance" .Release.Name)) }}
+{{- end }}
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata: {{- include "keel.metadata" (dict "ctx" . "annotations" .spec.annotations) | nindent 2 }}
+spec: {{- toYaml $spec | nindent 2 }}
