@@ -1,0 +1,24 @@
+global:
+  foomo:
+    squadron: {name: shop, unit: app, fleet: prod}
+image: {repository: foomo/shop, tag: v1.2.3, pullSecrets: [{name: registry}]}
+replicas: 2
+ports: {http: 8080}
+env: {DB_HOST: postgres, CACHE_TTL: '3600'}
+secretEnv: {API_KEY: abc}
+secrets:
+  tls: {stringData: {tls.crt: x}}
+secretMounts: [shared]
+configMap: {config.yaml: 'a: b'}
+log: {level: debug}
+otel: {enabled: true}
+persistence: {enabled: true, size: 2Gi}
+graceful: {enabled: true}
+scheduling:
+  enabled: true
+  nodeSelector: {pool: app}
+server:
+  resources: {requests: {cpu: 100m, memory: 128Mi}}
+  additionalEnv: [{name: POD_IP, valueFrom: {fieldRef: {fieldPath: status.podIP}}}]
+  additionalEnvFrom: [{secretRef: {name: external}}]
+serviceAccount: {create: true}

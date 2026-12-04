@@ -1,0 +1,455 @@
+# yaml-language-server: $schema=values.schema.json
+
+# @schema
+# type: object
+# additionalProperties: true
+# @schema
+global:
+  # @schema
+  # type: object
+  # additionalProperties: true
+  # @schema
+  foomo:
+    # @schema
+    # type: object
+    # @schema
+    # Squadron settings, rendered as FLEET, SQUADRON and UNIT env vars
+    squadron:
+      # @schema
+      # type: string
+      # @schema
+      # -- Squadron fleet name
+      # @section -- Global
+      fleet: ''
+      # @schema
+      # type: string
+      # @schema
+      # -- Squadron name
+      # @section -- Global
+      name: ''
+      # @schema
+      # type: string
+      # @schema
+      # -- Squadron unit name
+      # @section -- Global
+      unit: ''
+
+# @schema
+# type: string
+# @schema
+# -- Overrides the chart name
+# @section -- General
+nameOverride: ''
+# @schema
+# type: string
+# @schema
+# -- Overrides the full name, resource names are `<fullname>-<key>`
+# @section -- General
+fullnameOverride: ''
+# @schema
+# type: string
+# @schema
+# -- Overrides the namespace
+# @section -- General
+namespaceOverride: ''
+
+# @schema
+# type: object
+# @schema
+# Image used by every container unless a container sets `image`
+image:
+  # @schema
+  # type: string
+  # @schema
+  # -- Image repository
+  # @section -- Image
+  repository: ''
+  # @schema
+  # type: string
+  # @schema
+  # -- Image tag
+  # @section -- Image
+  tag: ''
+  # @schema
+  # enum: [IfNotPresent, Always, Never]
+  # @schema
+  # -- Image pull policy
+  # @section -- Image
+  pullPolicy: IfNotPresent
+  # @schema
+  # type: array
+  # items:
+  #   type: object
+  #   additionalProperties: true
+  # @schema
+  # -- Image pull secrets, e.g. `[{name: registry}]`
+  # @section -- Image
+  pullSecrets: []
+
+# @schema
+# type: object
+# @schema
+# Values merged into every entry, in the order `all`, `<kind>`, entry. Maps merge deeply, lists replace.
+# Map entries (env, envFrom, ports, volumes, volumeMounts, initContainers, sidecars, ...) are removed with `enabled: false`.
+# All strings are rendered with `tpl`.
+defaults:
+  # @schema
+  # type: object
+  # @schema
+  # Defaults for every workload (deployments, statefulSets, cronJobs, jobs)
+  all:
+    # @schema
+    # type: object
+    # additionalProperties: true
+    # @schema
+    # -- Env vars by name, value is a string or an object with `value` or `valueFrom`
+    # @section -- Defaults
+    env:
+      LOG_MODE: prod
+      LOG_LEVEL: info
+      LOG_DISABLE_CALLER: 'false'
+      OTEL_ENABLED: 'false'
+      OTEL_SERVICE_NAME: '{{ .Release.Name }}'
+      OTEL_SERVICE_NAMESPACE: '{{ .Release.Namespace }}'
+      OTEL_TRACE_RATIO: '1'
+      OTEL_EXPORTER_OTLP_INSECURE: 'true'
+      OTEL_EXPORTER_OTLP_ENDPOINT: 'http://alloy:4317'
+      OTEL_GORM_ENABLED: 'true'
+      OTEL_GORM_SQL_PARAMETERS_ENABLED: 'false'
+      OTEL_MONGO_ENABLED: 'true'
+      OTEL_MONGO_COMMAND_ATTRIBUTE_DISABLED: 'true'
+      OTEL_GOTSRPC_ENABLED: 'true'
+      OTEL_GOTSRPC_PAYLOAD_ATTRIBUTE_DISABLED: 'true'
+      OTEL_PROFILE_BLOCK_ENABLED: 'false'
+      OTEL_PROFILE_MUTEX_ENABLED: 'false'
+      PYROSCOPE_ADHOC_SERVER_ADDRESS: 'http://pyroscope:4040'
+    # @schema
+    # type: object
+    # additionalProperties: true
+    # @schema
+    # -- envFrom sources by any key, e.g. `{app: {secretRef: {name: app}}}`
+    # @section -- Defaults
+    envFrom: {}
+    # @schema
+    # type: object
+    # additionalProperties: true
+    # @schema
+    # -- Pod volumes by name, value is the volume source
+    # @section -- Defaults
+    volumes:
+      tmp:
+        emptyDir: {}
+    # @schema
+    # type: object
+    # additionalProperties: true
+    # @schema
+    # -- Volume mounts by key, value is the mount path or a volumeMount object (`name` defaults to the key)
+    # @section -- Defaults
+    volumeMounts:
+      tmp: /tmp
+    # @schema
+    # type: object
+    # additionalProperties: true
+    # @schema
+    # -- Init containers by name, running the chart image with args `[<name>]` and the workload's env, envFrom, volumeMounts and securityContext, e.g. `{init: {}}`
+    # @section -- Defaults
+    initContainers: {}
+    # @schema
+    # type: object
+    # additionalProperties: true
+    # @schema
+    # -- Native sidecars (Kubernetes 1.29+) by name, like `initContainers` with `restartPolicy: Always`, e.g. `{sidecar: {}}`
+    # @section -- Defaults
+    sidecars: {}
+    # @schema
+    # type: object
+    # additionalProperties: true
+    # @schema
+    # -- Pod security context
+    # @section -- Defaults
+    podSecurityContext:
+      runAsUser: 1001
+      runAsGroup: 1001
+      fsGroup: 1001
+      runAsNonRoot: true
+      seccompProfile:
+        type: RuntimeDefault
+    # @schema
+    # type: object
+    # additionalProperties: true
+    # @schema
+    # -- Container security context
+    # @section -- Defaults
+    securityContext:
+      allowPrivilegeEscalation: false
+      readOnlyRootFilesystem: true
+      capabilities:
+        drop: [ALL]
+    # @schema
+    # type: boolean
+    # @schema
+    # -- Mount the service account token
+    # @section -- Defaults
+    automountServiceAccountToken: false
+  # @schema
+  # type: object
+  # additionalProperties: true
+  # @schema
+  # -- Defaults for deployments
+  # @section -- Defaults
+  deployments:
+    replicas: 1
+    env:
+      SERVICE_HEALTHZ_ENABLED: 'true'
+      SERVICE_PROMETHEUS_ENABLED: 'true'
+      SERVICE_VIPER_ENABLED: 'true'
+      SERVICE_ZAP_ENABLED: 'true'
+      SERVICE_PPROF_ENABLED: 'false'
+      SERVICE_README_ENABLED: 'false'
+    ports:
+      healthz: 9400
+      prometheus: 9200
+      viper: 9300
+      zap: 9100
+    startupProbe:
+      httpGet:
+        port: healthz
+        path: /healthz/startup
+    readinessProbe:
+      httpGet:
+        port: healthz
+        path: /healthz/readiness
+    livenessProbe:
+      httpGet:
+        port: healthz
+        path: /healthz/liveness
+    service:
+      enabled: true
+      type: ClusterIP
+      ports:
+        prometheus: 9200
+  # @schema
+  # type: object
+  # additionalProperties: true
+  # @schema
+  # -- Defaults for statefulSets
+  # @section -- Defaults
+  statefulSets:
+    replicas: 1
+    env:
+      SERVICE_HEALTHZ_ENABLED: 'true'
+      SERVICE_PROMETHEUS_ENABLED: 'true'
+      SERVICE_VIPER_ENABLED: 'true'
+      SERVICE_ZAP_ENABLED: 'true'
+      SERVICE_PPROF_ENABLED: 'false'
+      SERVICE_README_ENABLED: 'false'
+    ports:
+      healthz: 9400
+      prometheus: 9200
+      viper: 9300
+      zap: 9100
+    startupProbe:
+      httpGet:
+        port: healthz
+        path: /healthz/startup
+    readinessProbe:
+      httpGet:
+        port: healthz
+        path: /healthz/readiness
+    livenessProbe:
+      httpGet:
+        port: healthz
+        path: /healthz/liveness
+    service:
+      enabled: true
+      type: ClusterIP
+      ports:
+        prometheus: 9200
+  # @schema
+  # type: object
+  # additionalProperties: true
+  # @schema
+  # -- Defaults for cronJobs
+  # @section -- Defaults
+  cronJobs:
+    timeZone: Europe/Berlin
+    concurrencyPolicy: Forbid
+    successfulJobsHistoryLimit: 1
+    failedJobsHistoryLimit: 1
+    backoffLimit: 0
+    restartPolicy: Never
+  # @schema
+  # type: object
+  # additionalProperties: true
+  # @schema
+  # -- Defaults for jobs
+  # @section -- Defaults
+  jobs:
+    weight: 0
+    deletePolicy: before-hook-creation
+    backoffLimit: 0
+    restartPolicy: Never
+
+# @schema
+# type: object
+# propertyNames:
+#   pattern: ^[a-z0-9]([-a-z0-9]*[a-z0-9])?$
+# additionalProperties:
+#   type: [object, "null"]
+#   additionalProperties: true
+# @schema
+# -- Deployments by keel command name, see README
+# @section -- Workloads
+deployments: {}
+# deployments:
+#   server: {}
+
+# @schema
+# type: object
+# propertyNames:
+#   pattern: ^[a-z0-9]([-a-z0-9]*[a-z0-9])?$
+# additionalProperties:
+#   type: [object, "null"]
+#   additionalProperties: true
+# @schema
+# -- StatefulSets by keel command name, see README
+# @section -- Workloads
+statefulSets: {}
+
+# @schema
+# type: object
+# propertyNames:
+#   pattern: ^[a-z0-9]([-a-z0-9]*[a-z0-9])?$
+# additionalProperties:
+#   type: object
+#   required: [schedule]
+#   additionalProperties: true
+#   properties:
+#     schedule: {type: string}
+# @schema
+# -- CronJobs by keel command name, see README
+# @section -- Workloads
+cronJobs: {}
+# cronJobs:
+#   reindex:
+#     schedule: '0 3 * * *'
+
+# @schema
+# type: object
+# propertyNames:
+#   pattern: ^[a-z0-9]([-a-z0-9]*[a-z0-9])?$
+# additionalProperties:
+#   type: object
+#   required: [hooks]
+#   additionalProperties: true
+#   properties:
+#     hooks:
+#       type: array
+#       minItems: 1
+#       items:
+#         enum: [pre-install, post-install, pre-upgrade, post-upgrade, pre-delete, post-delete, pre-rollback, post-rollback, test]
+#     weight: {type: integer}
+#     deletePolicy: {type: string}
+# @schema
+# -- Helm hook Jobs by keel command name, see README
+# @section -- Workloads
+jobs: {}
+# jobs:
+#   migrate:
+#     hooks: [pre-install, pre-upgrade]
+
+# @schema
+# type: object
+# propertyNames:
+#   pattern: ^[a-z0-9]([-a-z0-9.]*[a-z0-9])?$
+# additionalProperties:
+#   type: [object, "null"]
+#   additionalProperties: true
+#   properties:
+#     hook: {type: boolean}
+# @schema
+# -- ConfigMaps by key, named `<fullname>-<key>`; `hook: true` creates them as pre-install/pre-upgrade/pre-rollback hook
+# @section -- Config
+configMaps: {}
+
+# @schema
+# type: object
+# propertyNames:
+#   pattern: ^[a-z0-9]([-a-z0-9.]*[a-z0-9])?$
+# additionalProperties:
+#   type: [object, "null"]
+#   additionalProperties: true
+#   properties:
+#     hook: {type: boolean}
+# @schema
+# -- Secrets by key, named `<fullname>-<key>`; prefer externally managed secrets; `hook: true` as for configMaps
+# @section -- Config
+secrets: {}
+
+# @schema
+# type: object
+# propertyNames:
+#   pattern: ^[a-z0-9]([-a-z0-9.]*[a-z0-9])?$
+# additionalProperties:
+#   type: [object, "null"]
+#   additionalProperties: true
+# @schema
+# -- ServiceAccounts by key, named `<fullname>-<key>`
+# @section -- Resources
+serviceAccounts: {}
+
+# @schema
+# type: object
+# propertyNames:
+#   pattern: ^[a-z0-9]([-a-z0-9.]*[a-z0-9])?$
+# additionalProperties:
+#   type: [object, "null"]
+#   additionalProperties: true
+# @schema
+# -- PersistentVolumeClaims by key, named `<fullname>-<key>`, other fields are the claim spec
+# @section -- Resources
+persistentVolumeClaims: {}
+
+# @schema
+# type: object
+# propertyNames:
+#   pattern: ^[a-z0-9]([-a-z0-9.]*[a-z0-9])?$
+# additionalProperties:
+#   type: [object, "null"]
+#   additionalProperties: true
+# @schema
+# -- NetworkPolicies by key, other fields are the policy spec, `podSelector` defaults to all pods of the release
+# @section -- Resources
+networkPolicies: {}
+
+# @schema
+# type: object
+# propertyNames:
+#   pattern: ^[a-z0-9]([-a-z0-9.]*[a-z0-9])?$
+# additionalProperties:
+#   type: [object, "null"]
+#   additionalProperties: true
+# @schema
+# -- HTTPRoutes by key, other fields are the route spec
+# @section -- Resources
+httpRoutes: {}
+
+# @schema
+# type: object
+# propertyNames:
+#   pattern: ^[a-z0-9]([-a-z0-9.]*[a-z0-9])?$
+# additionalProperties:
+#   type: [object, "null"]
+#   additionalProperties: true
+# @schema
+# -- Ingresses by key, other fields are the ingress spec
+# @section -- Resources
+ingresses: {}
+
+# @schema
+# type: object
+# additionalProperties: true
+# @schema
+# -- Extra manifests by key, as object or string, rendered with `tpl`
+# @section -- Resources
+extraObjects: {}

@@ -1,0 +1,11 @@
+global:
+  foomo:
+    squadron: {name: shop, unit: reindex, fleet: prod}
+image: {repository: foomo/shop, tag: v1.2.3, pullSecrets: [{name: registry}]}
+schedule: '0 3 * * *'
+env: {DB_HOST: postgres, CACHE_TTL: '3600'}
+secretEnv: {API_KEY: abc}
+log: {level: debug}
+otel: {enabled: true}
+cronjob:
+  resources: {requests: {cpu: 50m}}

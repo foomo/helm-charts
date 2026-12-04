@@ -1,0 +1,15 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata: {{- include "keel.metadata" (dict "ctx" . "annotations" .spec.annotations) | nindent 2 }}
+spec:
+  {{- if not (and .spec.autoscaling .spec.autoscaling.enabled) }}
+  {{- with include "keel.pick" (list .spec "replicas") }}
+  {{- . | nindent 2 }}
+  {{- end }}
+  {{- end }}
+  {{- with include "keel.pick" (list .spec "revisionHistoryLimit" "strategy" "minReadySeconds" "progressDeadlineSeconds") }}
+  {{- . | nindent 2 }}
+  {{- end }}
+  selector:
+    matchLabels: {{- include "keel.selectorLabels" . | nindent 6 }}
+  template: {{- include "keel.podTemplate" . | nindent 4 }}

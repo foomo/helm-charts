@@ -1,0 +1,5 @@
+{{- $spec := omit .spec "enabled" "merge" "patch" "labels" "annotations" "fullnameOverride" }}
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata: {{- include "keel.metadata" (dict "ctx" . "annotations" .spec.annotations) | nindent 2 }}
+spec: {{- toYaml $spec | nindent 2 }}

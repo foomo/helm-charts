@@ -1,0 +1,25 @@
+{{- if not .Values.image.repository }}
+{{- fail "Required `.Values.image.repository` not set" }}
+{{- end }}
+{{- if not .Values.image.tag }}
+{{- fail "Required `.Values.image.tag` not set" }}
+{{- end }}
+{{- /* deployments and statefulSets select pods by resource name, so names must not repeat within a kind or across these kinds */ -}}
+{{- $seen := dict }}
+{{- range $kind := list "deployments" "statefulSets" "cronJobs" "jobs" }}
+{{- range $key, $entry := (index $.Values $kind | default dict) }}
+{{- if and (not (kindIs "invalid" $entry)) (include "keel.enabled" $entry) }}
+{{- $override := "" }}
+{{- if kindIs "map" $entry }}
+{{- $override = tpl (toString ($entry.fullnameOverride | default "")) $ }}
+{{- end }}
+{{- $name := include "keel.resourceName" (merge (dict "key" $key "kind" $kind "spec" (dict "fullnameOverride" $override)) (deepCopy $)) }}
+{{- with get $seen $name }}
+{{- if or (eq . $kind) (has . (list "deployments" "statefulSets")) (has $kind (list "deployments" "statefulSets")) }}
+{{- fail (printf "%s.%s renders the resource name %q, which %s already uses; use distinct keys or fullnameOverride" $kind $key $name .) }}
+{{- end }}
+{{- end }}
+{{- $_ := set $seen $name $kind }}
+{{- end }}
+{{- end }}
+{{- end }}

@@ -191,7 +191,7 @@
               "type": "string"
             },
             "tag": {
-              "default": "2026.11.1",
+              "default": "2026.12.0",
               "description": "Image tag",
               "title": "tag",
               "type": "string"
@@ -644,7 +644,7 @@
               "type": "string"
             },
             "tag": {
-              "default": "1.31.9",
+              "default": "1.31.10",
               "description": "Image tag",
               "title": "tag",
               "type": "string"

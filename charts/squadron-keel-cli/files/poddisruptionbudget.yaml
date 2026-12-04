@@ -1,0 +1,9 @@
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata: {{- include "keel.metadata" (dict "ctx" . "annotations" .spec.podDisruptionBudget.annotations) | nindent 2 }}
+spec:
+  selector:
+    matchLabels: {{- include "keel.selectorLabels" . | nindent 6 }}
+  {{- with include "keel.pick" (list .spec.podDisruptionBudget "minAvailable" "maxUnavailable" "unhealthyPodEvictionPolicy") }}
+  {{- . | nindent 2 }}
+  {{- end }}

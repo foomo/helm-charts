@@ -1,0 +1,1 @@
+{{- include "keel.render" (dict "ctx" $ "kind" "statefulSets" "file" "statefulset.yaml" "workload" true) }}

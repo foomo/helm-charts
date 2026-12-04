@@ -1,0 +1,2 @@
+{{- include "keel.render" (dict "ctx" $ "kind" "deployments" "file" "horizontalpodautoscaler.yaml" "workload" true "sub" "autoscaling") }}
+{{- include "keel.render" (dict "ctx" $ "kind" "statefulSets" "file" "horizontalpodautoscaler.yaml" "workload" true "sub" "autoscaling") }}

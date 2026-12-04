@@ -1,0 +1,1157 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "properties": {
+    "configMaps": {
+      "additionalProperties": {
+        "additionalProperties": true,
+        "properties": {
+          "hook": {
+            "type": "boolean"
+          }
+        },
+        "type": [
+          "object",
+          "null"
+        ]
+      },
+      "description": "ConfigMaps by key, named `\u003cfullname\u003e-\u003ckey\u003e`; `hook: true` creates them as pre-install/pre-upgrade/pre-rollback hook",
+      "propertyNames": {
+        "pattern": "^[a-z0-9]([-a-z0-9.]*[a-z0-9])?$",
+        "required": []
+      },
+      "required": [],
+      "title": "configMaps",
+      "type": "object"
+    },
+    "cronJobs": {
+      "additionalProperties": {
+        "additionalProperties": true,
+        "properties": {
+          "schedule": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "schedule"
+        ],
+        "type": "object"
+      },
+      "description": "CronJobs by keel command name, see README",
+      "propertyNames": {
+        "pattern": "^[a-z0-9]([-a-z0-9]*[a-z0-9])?$",
+        "required": []
+      },
+      "required": [],
+      "title": "cronJobs",
+      "type": "object"
+    },
+    "defaults": {
+      "description": "Values merged into every entry, in the order `all`, `\u003ckind\u003e`, entry. Maps merge deeply, lists replace.\nMap entries (env, envFrom, ports, volumes, volumeMounts, initContainers, sidecars, ...) are removed with `enabled: false`.\nAll strings are rendered with `tpl`.",
+      "properties": {
+        "all": {
+          "description": "Defaults for every workload (deployments, statefulSets, cronJobs, jobs)",
+          "properties": {
+            "automountServiceAccountToken": {
+              "default": false,
+              "description": "Mount the service account token",
+              "title": "automountServiceAccountToken",
+              "type": "boolean"
+            },
+            "env": {
+              "additionalProperties": true,
+              "description": "Env vars by name, value is a string or an object with `value` or `valueFrom`",
+              "properties": {
+                "LOG_DISABLE_CALLER": {
+                  "default": "false",
+                  "title": "LOG_DISABLE_CALLER",
+                  "type": "string"
+                },
+                "LOG_LEVEL": {
+                  "default": "info",
+                  "title": "LOG_LEVEL",
+                  "type": "string"
+                },
+                "LOG_MODE": {
+                  "default": "prod",
+                  "title": "LOG_MODE",
+                  "type": "string"
+                },
+                "OTEL_ENABLED": {
+                  "default": "false",
+                  "title": "OTEL_ENABLED",
+                  "type": "string"
+                },
+                "OTEL_EXPORTER_OTLP_ENDPOINT": {
+                  "default": "http://alloy:4317",
+                  "title": "OTEL_EXPORTER_OTLP_ENDPOINT",
+                  "type": "string"
+                },
+                "OTEL_EXPORTER_OTLP_INSECURE": {
+                  "default": "true",
+                  "title": "OTEL_EXPORTER_OTLP_INSECURE",
+                  "type": "string"
+                },
+                "OTEL_GORM_ENABLED": {
+                  "default": "true",
+                  "title": "OTEL_GORM_ENABLED",
+                  "type": "string"
+                },
+                "OTEL_GORM_SQL_PARAMETERS_ENABLED": {
+                  "default": "false",
+                  "title": "OTEL_GORM_SQL_PARAMETERS_ENABLED",
+                  "type": "string"
+                },
+                "OTEL_GOTSRPC_ENABLED": {
+                  "default": "true",
+                  "title": "OTEL_GOTSRPC_ENABLED",
+                  "type": "string"
+                },
+                "OTEL_GOTSRPC_PAYLOAD_ATTRIBUTE_DISABLED": {
+                  "default": "true",
+                  "title": "OTEL_GOTSRPC_PAYLOAD_ATTRIBUTE_DISABLED",
+                  "type": "string"
+                },
+                "OTEL_MONGO_COMMAND_ATTRIBUTE_DISABLED": {
+                  "default": "true",
+                  "title": "OTEL_MONGO_COMMAND_ATTRIBUTE_DISABLED",
+                  "type": "string"
+                },
+                "OTEL_MONGO_ENABLED": {
+                  "default": "true",
+                  "title": "OTEL_MONGO_ENABLED",
+                  "type": "string"
+                },
+                "OTEL_PROFILE_BLOCK_ENABLED": {
+                  "default": "false",
+                  "title": "OTEL_PROFILE_BLOCK_ENABLED",
+                  "type": "string"
+                },
+                "OTEL_PROFILE_MUTEX_ENABLED": {
+                  "default": "false",
+                  "title": "OTEL_PROFILE_MUTEX_ENABLED",
+                  "type": "string"
+                },
+                "OTEL_SERVICE_NAME": {
+                  "default": "{{ .Release.Name }}",
+                  "title": "OTEL_SERVICE_NAME",
+                  "type": "string"
+                },
+                "OTEL_SERVICE_NAMESPACE": {
+                  "default": "{{ .Release.Namespace }}",
+                  "title": "OTEL_SERVICE_NAMESPACE",
+                  "type": "string"
+                },
+                "OTEL_TRACE_RATIO": {
+                  "default": "1",
+                  "title": "OTEL_TRACE_RATIO",
+                  "type": "string"
+                },
+                "PYROSCOPE_ADHOC_SERVER_ADDRESS": {
+                  "default": "http://pyroscope:4040",
+                  "title": "PYROSCOPE_ADHOC_SERVER_ADDRESS",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "LOG_MODE",
+                "LOG_LEVEL",
+                "LOG_DISABLE_CALLER",
+                "OTEL_ENABLED",
+                "OTEL_SERVICE_NAME",
+                "OTEL_SERVICE_NAMESPACE",
+                "OTEL_TRACE_RATIO",
+                "OTEL_EXPORTER_OTLP_INSECURE",
+                "OTEL_EXPORTER_OTLP_ENDPOINT",
+                "OTEL_GORM_ENABLED",
+                "OTEL_GORM_SQL_PARAMETERS_ENABLED",
+                "OTEL_MONGO_ENABLED",
+                "OTEL_MONGO_COMMAND_ATTRIBUTE_DISABLED",
+                "OTEL_GOTSRPC_ENABLED",
+                "OTEL_GOTSRPC_PAYLOAD_ATTRIBUTE_DISABLED",
+                "OTEL_PROFILE_BLOCK_ENABLED",
+                "OTEL_PROFILE_MUTEX_ENABLED",
+                "PYROSCOPE_ADHOC_SERVER_ADDRESS"
+              ],
+              "title": "env",
+              "type": "object"
+            },
+            "envFrom": {
+              "additionalProperties": true,
+              "description": "envFrom sources by any key, e.g. `{app: {secretRef: {name: app}}}`",
+              "required": [],
+              "title": "envFrom",
+              "type": "object"
+            },
+            "initContainers": {
+              "additionalProperties": true,
+              "description": "Init containers by name, running the chart image with args `[\u003cname\u003e]` and the workload's env, envFrom, volumeMounts and securityContext, e.g. `{init: {}}`",
+              "required": [],
+              "title": "initContainers",
+              "type": "object"
+            },
+            "podSecurityContext": {
+              "additionalProperties": true,
+              "description": "Pod security context",
+              "properties": {
+                "fsGroup": {
+                  "default": 1001,
+                  "title": "fsGroup",
+                  "type": "integer"
+                },
+                "runAsGroup": {
+                  "default": 1001,
+                  "title": "runAsGroup",
+                  "type": "integer"
+                },
+                "runAsNonRoot": {
+                  "default": true,
+                  "title": "runAsNonRoot",
+                  "type": "boolean"
+                },
+                "runAsUser": {
+                  "default": 1001,
+                  "title": "runAsUser",
+                  "type": "integer"
+                },
+                "seccompProfile": {
+                  "properties": {
+                    "type": {
+                      "default": "RuntimeDefault",
+                      "title": "type",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "type"
+                  ],
+                  "title": "seccompProfile",
+                  "type": "object"
+                }
+              },
+              "required": [
+                "runAsUser",
+                "runAsGroup",
+                "fsGroup",
+                "runAsNonRoot",
+                "seccompProfile"
+              ],
+              "title": "podSecurityContext",
+              "type": "object"
+            },
+            "securityContext": {
+              "additionalProperties": true,
+              "description": "Container security context",
+              "properties": {
+                "allowPrivilegeEscalation": {
+                  "default": false,
+                  "title": "allowPrivilegeEscalation",
+                  "type": "boolean"
+                },
+                "capabilities": {
+                  "properties": {
+                    "drop": {
+                      "items": {
+                        "anyOf": [
+                          {
+                            "type": "string"
+                          }
+                        ],
+                        "required": []
+                      },
+                      "title": "drop",
+                      "type": "array"
+                    }
+                  },
+                  "required": [
+                    "drop"
+                  ],
+                  "title": "capabilities",
+                  "type": "object"
+                },
+                "readOnlyRootFilesystem": {
+                  "default": true,
+                  "title": "readOnlyRootFilesystem",
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "allowPrivilegeEscalation",
+                "readOnlyRootFilesystem",
+                "capabilities"
+              ],
+              "title": "securityContext",
+              "type": "object"
+            },
+            "sidecars": {
+              "additionalProperties": true,
+              "description": "Native sidecars (Kubernetes 1.29+) by name, like `initContainers` with `restartPolicy: Always`, e.g. `{sidecar: {}}`",
+              "required": [],
+              "title": "sidecars",
+              "type": "object"
+            },
+            "volumeMounts": {
+              "additionalProperties": true,
+              "description": "Volume mounts by key, value is the mount path or a volumeMount object (`name` defaults to the key)",
+              "properties": {
+                "tmp": {
+                  "default": "/tmp",
+                  "title": "tmp",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "tmp"
+              ],
+              "title": "volumeMounts",
+              "type": "object"
+            },
+            "volumes": {
+              "additionalProperties": true,
+              "description": "Pod volumes by name, value is the volume source",
+              "properties": {
+                "tmp": {
+                  "properties": {
+                    "emptyDir": {
+                      "required": [],
+                      "title": "emptyDir",
+                      "type": "object"
+                    }
+                  },
+                  "required": [
+                    "emptyDir"
+                  ],
+                  "title": "tmp",
+                  "type": "object"
+                }
+              },
+              "required": [
+                "tmp"
+              ],
+              "title": "volumes",
+              "type": "object"
+            }
+          },
+          "required": [],
+          "title": "all",
+          "type": "object"
+        },
+        "cronJobs": {
+          "additionalProperties": true,
+          "description": "Defaults for cronJobs",
+          "properties": {
+            "backoffLimit": {
+              "default": 0,
+              "title": "backoffLimit",
+              "type": "integer"
+            },
+            "concurrencyPolicy": {
+              "default": "Forbid",
+              "title": "concurrencyPolicy",
+              "type": "string"
+            },
+            "failedJobsHistoryLimit": {
+              "default": 1,
+              "title": "failedJobsHistoryLimit",
+              "type": "integer"
+            },
+            "restartPolicy": {
+              "default": "Never",
+              "title": "restartPolicy",
+              "type": "string"
+            },
+            "successfulJobsHistoryLimit": {
+              "default": 1,
+              "title": "successfulJobsHistoryLimit",
+              "type": "integer"
+            },
+            "timeZone": {
+              "default": "Europe/Berlin",
+              "title": "timeZone",
+              "type": "string"
+            }
+          },
+          "required": [
+            "timeZone",
+            "concurrencyPolicy",
+            "successfulJobsHistoryLimit",
+            "failedJobsHistoryLimit",
+            "backoffLimit",
+            "restartPolicy"
+          ],
+          "title": "cronJobs",
+          "type": "object"
+        },
+        "deployments": {
+          "additionalProperties": true,
+          "description": "Defaults for deployments",
+          "properties": {
+            "env": {
+              "properties": {
+                "SERVICE_HEALTHZ_ENABLED": {
+                  "default": "true",
+                  "title": "SERVICE_HEALTHZ_ENABLED",
+                  "type": "string"
+                },
+                "SERVICE_PPROF_ENABLED": {
+                  "default": "false",
+                  "title": "SERVICE_PPROF_ENABLED",
+                  "type": "string"
+                },
+                "SERVICE_PROMETHEUS_ENABLED": {
+                  "default": "true",
+                  "title": "SERVICE_PROMETHEUS_ENABLED",
+                  "type": "string"
+                },
+                "SERVICE_README_ENABLED": {
+                  "default": "false",
+                  "title": "SERVICE_README_ENABLED",
+                  "type": "string"
+                },
+                "SERVICE_VIPER_ENABLED": {
+                  "default": "true",
+                  "title": "SERVICE_VIPER_ENABLED",
+                  "type": "string"
+                },
+                "SERVICE_ZAP_ENABLED": {
+                  "default": "true",
+                  "title": "SERVICE_ZAP_ENABLED",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "SERVICE_HEALTHZ_ENABLED",
+                "SERVICE_PROMETHEUS_ENABLED",
+                "SERVICE_VIPER_ENABLED",
+                "SERVICE_ZAP_ENABLED",
+                "SERVICE_PPROF_ENABLED",
+                "SERVICE_README_ENABLED"
+              ],
+              "title": "env",
+              "type": "object"
+            },
+            "livenessProbe": {
+              "properties": {
+                "httpGet": {
+                  "properties": {
+                    "path": {
+                      "default": "/healthz/liveness",
+                      "title": "path",
+                      "type": "string"
+                    },
+                    "port": {
+                      "default": "healthz",
+                      "title": "port",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "port",
+                    "path"
+                  ],
+                  "title": "httpGet",
+                  "type": "object"
+                }
+              },
+              "required": [
+                "httpGet"
+              ],
+              "title": "livenessProbe",
+              "type": "object"
+            },
+            "ports": {
+              "properties": {
+                "healthz": {
+                  "default": 9400,
+                  "title": "healthz",
+                  "type": "integer"
+                },
+                "prometheus": {
+                  "default": 9200,
+                  "title": "prometheus",
+                  "type": "integer"
+                },
+                "viper": {
+                  "default": 9300,
+                  "title": "viper",
+                  "type": "integer"
+                },
+                "zap": {
+                  "default": 9100,
+                  "title": "zap",
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "healthz",
+                "prometheus",
+                "viper",
+                "zap"
+              ],
+              "title": "ports",
+              "type": "object"
+            },
+            "readinessProbe": {
+              "properties": {
+                "httpGet": {
+                  "properties": {
+                    "path": {
+                      "default": "/healthz/readiness",
+                      "title": "path",
+                      "type": "string"
+                    },
+                    "port": {
+                      "default": "healthz",
+                      "title": "port",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "port",
+                    "path"
+                  ],
+                  "title": "httpGet",
+                  "type": "object"
+                }
+              },
+              "required": [
+                "httpGet"
+              ],
+              "title": "readinessProbe",
+              "type": "object"
+            },
+            "replicas": {
+              "default": 1,
+              "title": "replicas",
+              "type": "integer"
+            },
+            "service": {
+              "properties": {
+                "enabled": {
+                  "default": true,
+                  "title": "enabled",
+                  "type": "boolean"
+                },
+                "ports": {
+                  "properties": {
+                    "prometheus": {
+                      "default": 9200,
+                      "title": "prometheus",
+                      "type": "integer"
+                    }
+                  },
+                  "required": [
+                    "prometheus"
+                  ],
+                  "title": "ports",
+                  "type": "object"
+                },
+                "type": {
+                  "default": "ClusterIP",
+                  "title": "type",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "enabled",
+                "type",
+                "ports"
+              ],
+              "title": "service",
+              "type": "object"
+            },
+            "startupProbe": {
+              "properties": {
+                "httpGet": {
+                  "properties": {
+                    "path": {
+                      "default": "/healthz/startup",
+                      "title": "path",
+                      "type": "string"
+                    },
+                    "port": {
+                      "default": "healthz",
+                      "title": "port",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "port",
+                    "path"
+                  ],
+                  "title": "httpGet",
+                  "type": "object"
+                }
+              },
+              "required": [
+                "httpGet"
+              ],
+              "title": "startupProbe",
+              "type": "object"
+            }
+          },
+          "required": [
+            "replicas",
+            "env",
+            "ports",
+            "startupProbe",
+            "readinessProbe",
+            "livenessProbe",
+            "service"
+          ],
+          "title": "deployments",
+          "type": "object"
+        },
+        "jobs": {
+          "additionalProperties": true,
+          "description": "Defaults for jobs",
+          "properties": {
+            "backoffLimit": {
+              "default": 0,
+              "title": "backoffLimit",
+              "type": "integer"
+            },
+            "deletePolicy": {
+              "default": "before-hook-creation",
+              "title": "deletePolicy",
+              "type": "string"
+            },
+            "restartPolicy": {
+              "default": "Never",
+              "title": "restartPolicy",
+              "type": "string"
+            },
+            "weight": {
+              "default": 0,
+              "title": "weight",
+              "type": "integer"
+            }
+          },
+          "required": [
+            "weight",
+            "deletePolicy",
+            "backoffLimit",
+            "restartPolicy"
+          ],
+          "title": "jobs",
+          "type": "object"
+        },
+        "statefulSets": {
+          "additionalProperties": true,
+          "description": "Defaults for statefulSets",
+          "properties": {
+            "env": {
+              "properties": {
+                "SERVICE_HEALTHZ_ENABLED": {
+                  "default": "true",
+                  "title": "SERVICE_HEALTHZ_ENABLED",
+                  "type": "string"
+                },
+                "SERVICE_PPROF_ENABLED": {
+                  "default": "false",
+                  "title": "SERVICE_PPROF_ENABLED",
+                  "type": "string"
+                },
+                "SERVICE_PROMETHEUS_ENABLED": {
+                  "default": "true",
+                  "title": "SERVICE_PROMETHEUS_ENABLED",
+                  "type": "string"
+                },
+                "SERVICE_README_ENABLED": {
+                  "default": "false",
+                  "title": "SERVICE_README_ENABLED",
+                  "type": "string"
+                },
+                "SERVICE_VIPER_ENABLED": {
+                  "default": "true",
+                  "title": "SERVICE_VIPER_ENABLED",
+                  "type": "string"
+                },
+                "SERVICE_ZAP_ENABLED": {
+                  "default": "true",
+                  "title": "SERVICE_ZAP_ENABLED",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "SERVICE_HEALTHZ_ENABLED",
+                "SERVICE_PROMETHEUS_ENABLED",
+                "SERVICE_VIPER_ENABLED",
+                "SERVICE_ZAP_ENABLED",
+                "SERVICE_PPROF_ENABLED",
+                "SERVICE_README_ENABLED"
+              ],
+              "title": "env",
+              "type": "object"
+            },
+            "livenessProbe": {
+              "properties": {
+                "httpGet": {
+                  "properties": {
+                    "path": {
+                      "default": "/healthz/liveness",
+                      "title": "path",
+                      "type": "string"
+                    },
+                    "port": {
+                      "default": "healthz",
+                      "title": "port",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "port",
+                    "path"
+                  ],
+                  "title": "httpGet",
+                  "type": "object"
+                }
+              },
+              "required": [
+                "httpGet"
+              ],
+              "title": "livenessProbe",
+              "type": "object"
+            },
+            "ports": {
+              "properties": {
+                "healthz": {
+                  "default": 9400,
+                  "title": "healthz",
+                  "type": "integer"
+                },
+                "prometheus": {
+                  "default": 9200,
+                  "title": "prometheus",
+                  "type": "integer"
+                },
+                "viper": {
+                  "default": 9300,
+                  "title": "viper",
+                  "type": "integer"
+                },
+                "zap": {
+                  "default": 9100,
+                  "title": "zap",
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "healthz",
+                "prometheus",
+                "viper",
+                "zap"
+              ],
+              "title": "ports",
+              "type": "object"
+            },
+            "readinessProbe": {
+              "properties": {
+                "httpGet": {
+                  "properties": {
+                    "path": {
+                      "default": "/healthz/readiness",
+                      "title": "path",
+                      "type": "string"
+                    },
+                    "port": {
+                      "default": "healthz",
+                      "title": "port",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "port",
+                    "path"
+                  ],
+                  "title": "httpGet",
+                  "type": "object"
+                }
+              },
+              "required": [
+                "httpGet"
+              ],
+              "title": "readinessProbe",
+              "type": "object"
+            },
+            "replicas": {
+              "default": 1,
+              "title": "replicas",
+              "type": "integer"
+            },
+            "service": {
+              "properties": {
+                "enabled": {
+                  "default": true,
+                  "title": "enabled",
+                  "type": "boolean"
+                },
+                "ports": {
+                  "properties": {
+                    "prometheus": {
+                      "default": 9200,
+                      "title": "prometheus",
+                      "type": "integer"
+                    }
+                  },
+                  "required": [
+                    "prometheus"
+                  ],
+                  "title": "ports",
+                  "type": "object"
+                },
+                "type": {
+                  "default": "ClusterIP",
+                  "title": "type",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "enabled",
+                "type",
+                "ports"
+              ],
+              "title": "service",
+              "type": "object"
+            },
+            "startupProbe": {
+              "properties": {
+                "httpGet": {
+                  "properties": {
+                    "path": {
+                      "default": "/healthz/startup",
+                      "title": "path",
+                      "type": "string"
+                    },
+                    "port": {
+                      "default": "healthz",
+                      "title": "port",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "port",
+                    "path"
+                  ],
+                  "title": "httpGet",
+                  "type": "object"
+                }
+              },
+              "required": [
+                "httpGet"
+              ],
+              "title": "startupProbe",
+              "type": "object"
+            }
+          },
+          "required": [
+            "replicas",
+            "env",
+            "ports",
+            "startupProbe",
+            "readinessProbe",
+            "livenessProbe",
+            "service"
+          ],
+          "title": "statefulSets",
+          "type": "object"
+        }
+      },
+      "required": [],
+      "title": "defaults",
+      "type": "object"
+    },
+    "deployments": {
+      "additionalProperties": {
+        "additionalProperties": true,
+        "type": [
+          "object",
+          "null"
+        ]
+      },
+      "description": "Deployments by keel command name, see README",
+      "propertyNames": {
+        "pattern": "^[a-z0-9]([-a-z0-9]*[a-z0-9])?$",
+        "required": []
+      },
+      "required": [],
+      "title": "deployments",
+      "type": "object"
+    },
+    "extraObjects": {
+      "additionalProperties": true,
+      "description": "Extra manifests by key, as object or string, rendered with `tpl`",
+      "required": [],
+      "title": "extraObjects",
+      "type": "object"
+    },
+    "fullnameOverride": {
+      "default": "",
+      "description": "Overrides the full name, resource names are `\u003cfullname\u003e-\u003ckey\u003e`",
+      "title": "fullnameOverride",
+      "type": "string"
+    },
+    "global": {
+      "additionalProperties": true,
+      "properties": {
+        "foomo": {
+          "additionalProperties": true,
+          "properties": {
+            "squadron": {
+              "description": "Squadron settings, rendered as FLEET, SQUADRON and UNIT env vars",
+              "properties": {
+                "fleet": {
+                  "default": "",
+                  "description": "Squadron fleet name",
+                  "title": "fleet",
+                  "type": "string"
+                },
+                "name": {
+                  "default": "",
+                  "description": "Squadron name",
+                  "title": "name",
+                  "type": "string"
+                },
+                "unit": {
+                  "default": "",
+                  "description": "Squadron unit name",
+                  "title": "unit",
+                  "type": "string"
+                }
+              },
+              "required": [],
+              "title": "squadron",
+              "type": "object"
+            }
+          },
+          "required": [],
+          "title": "foomo",
+          "type": "object"
+        }
+      },
+      "required": [],
+      "title": "global",
+      "type": "object"
+    },
+    "httpRoutes": {
+      "additionalProperties": {
+        "additionalProperties": true,
+        "type": [
+          "object",
+          "null"
+        ]
+      },
+      "description": "HTTPRoutes by key, other fields are the route spec",
+      "propertyNames": {
+        "pattern": "^[a-z0-9]([-a-z0-9.]*[a-z0-9])?$",
+        "required": []
+      },
+      "required": [],
+      "title": "httpRoutes",
+      "type": "object"
+    },
+    "image": {
+      "description": "Image used by every container unless a container sets `image`",
+      "properties": {
+        "pullPolicy": {
+          "default": "IfNotPresent",
+          "description": "Image pull policy",
+          "enum": [
+            "IfNotPresent",
+            "Always",
+            "Never"
+          ],
+          "required": [],
+          "title": "pullPolicy"
+        },
+        "pullSecrets": {
+          "description": "Image pull secrets, e.g. `[{name: registry}]`",
+          "items": {
+            "additionalProperties": true,
+            "required": [],
+            "type": "object"
+          },
+          "title": "pullSecrets",
+          "type": "array"
+        },
+        "repository": {
+          "default": "",
+          "description": "Image repository",
+          "title": "repository",
+          "type": "string"
+        },
+        "tag": {
+          "default": "",
+          "description": "Image tag",
+          "title": "tag",
+          "type": "string"
+        }
+      },
+      "required": [],
+      "title": "image",
+      "type": "object"
+    },
+    "ingresses": {
+      "additionalProperties": {
+        "additionalProperties": true,
+        "type": [
+          "object",
+          "null"
+        ]
+      },
+      "description": "Ingresses by key, other fields are the ingress spec",
+      "propertyNames": {
+        "pattern": "^[a-z0-9]([-a-z0-9.]*[a-z0-9])?$",
+        "required": []
+      },
+      "required": [],
+      "title": "ingresses",
+      "type": "object"
+    },
+    "jobs": {
+      "additionalProperties": {
+        "additionalProperties": true,
+        "properties": {
+          "deletePolicy": {
+            "type": "string"
+          },
+          "hooks": {
+            "items": {
+              "enum": [
+                "pre-install",
+                "post-install",
+                "pre-upgrade",
+                "post-upgrade",
+                "pre-delete",
+                "post-delete",
+                "pre-rollback",
+                "post-rollback",
+                "test"
+              ]
+            },
+            "minItems": 1,
+            "type": "array"
+          },
+          "weight": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "hooks"
+        ],
+        "type": "object"
+      },
+      "description": "Helm hook Jobs by keel command name, see README",
+      "propertyNames": {
+        "pattern": "^[a-z0-9]([-a-z0-9]*[a-z0-9])?$",
+        "required": []
+      },
+      "required": [],
+      "title": "jobs",
+      "type": "object"
+    },
+    "nameOverride": {
+      "default": "",
+      "description": "Overrides the chart name",
+      "title": "nameOverride",
+      "type": "string"
+    },
+    "namespaceOverride": {
+      "default": "",
+      "description": "Overrides the namespace",
+      "title": "namespaceOverride",
+      "type": "string"
+    },
+    "networkPolicies": {
+      "additionalProperties": {
+        "additionalProperties": true,
+        "type": [
+          "object",
+          "null"
+        ]
+      },
+      "description": "NetworkPolicies by key, other fields are the policy spec, `podSelector` defaults to all pods of the release",
+      "propertyNames": {
+        "pattern": "^[a-z0-9]([-a-z0-9.]*[a-z0-9])?$",
+        "required": []
+      },
+      "required": [],
+      "title": "networkPolicies",
+      "type": "object"
+    },
+    "persistentVolumeClaims": {
+      "additionalProperties": {
+        "additionalProperties": true,
+        "type": [
+          "object",
+          "null"
+        ]
+      },
+      "description": "PersistentVolumeClaims by key, named `\u003cfullname\u003e-\u003ckey\u003e`, other fields are the claim spec",
+      "propertyNames": {
+        "pattern": "^[a-z0-9]([-a-z0-9.]*[a-z0-9])?$",
+        "required": []
+      },
+      "required": [],
+      "title": "persistentVolumeClaims",
+      "type": "object"
+    },
+    "secrets": {
+      "additionalProperties": {
+        "additionalProperties": true,
+        "properties": {
+          "hook": {
+            "type": "boolean"
+          }
+        },
+        "type": [
+          "object",
+          "null"
+        ]
+      },
+      "description": "Secrets by key, named `\u003cfullname\u003e-\u003ckey\u003e`; prefer externally managed secrets; `hook: true` as for configMaps",
+      "propertyNames": {
+        "pattern": "^[a-z0-9]([-a-z0-9.]*[a-z0-9])?$",
+        "required": []
+      },
+      "required": [],
+      "title": "secrets",
+      "type": "object"
+    },
+    "serviceAccounts": {
+      "additionalProperties": {
+        "additionalProperties": true,
+        "type": [
+          "object",
+          "null"
+        ]
+      },
+      "description": "ServiceAccounts by key, named `\u003cfullname\u003e-\u003ckey\u003e`",
+      "propertyNames": {
+        "pattern": "^[a-z0-9]([-a-z0-9.]*[a-z0-9])?$",
+        "required": []
+      },
+      "required": [],
+      "title": "serviceAccounts",
+      "type": "object"
+    },
+    "statefulSets": {
+      "additionalProperties": {
+        "additionalProperties": true,
+        "type": [
+          "object",
+          "null"
+        ]
+      },
+      "description": "StatefulSets by keel command name, see README",
+      "propertyNames": {
+        "pattern": "^[a-z0-9]([-a-z0-9]*[a-z0-9])?$",
+        "required": []
+      },
+      "required": [],
+      "title": "statefulSets",
+      "type": "object"
+    }
+  },
+  "required": [],
+  "type": "object"
+}

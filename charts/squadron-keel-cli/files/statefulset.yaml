@@ -1,0 +1,19 @@
+apiVersion: apps/v1
+kind: StatefulSet
+metadata: {{- include "keel.metadata" (dict "ctx" . "annotations" .spec.annotations) | nindent 2 }}
+spec:
+  serviceName: {{ .spec.serviceName | default (include "keel.resourceName" .) }}
+  {{- if not (and .spec.autoscaling .spec.autoscaling.enabled) }}
+  {{- with include "keel.pick" (list .spec "replicas") }}
+  {{- . | nindent 2 }}
+  {{- end }}
+  {{- end }}
+  {{- with include "keel.pick" (list .spec "revisionHistoryLimit" "updateStrategy" "podManagementPolicy" "minReadySeconds" "persistentVolumeClaimRetentionPolicy" "ordinals") }}
+  {{- . | nindent 2 }}
+  {{- end }}
+  selector:
+    matchLabels: {{- include "keel.selectorLabels" . | nindent 6 }}
+  template: {{- include "keel.podTemplate" . | nindent 4 }}
+  {{- with include "keel.list" (dict "items" .spec.volumeClaimTemplates "mode" "claim") }}
+  volumeClaimTemplates: {{- . | nindent 4 }}
+  {{- end }}

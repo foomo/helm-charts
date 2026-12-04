@@ -1,0 +1,56 @@
+global:
+  foomo:
+    squadron: {name: shop, unit: app, fleet: prod}
+image: {repository: foomo/shop, tag: v1.2.3, pullSecrets: [{name: registry}]}
+defaults:
+  all:
+    env:
+      DB_HOST: postgres
+      CACHE_TTL: '3600'
+      LOG_LEVEL: debug
+      OTEL_ENABLED: 'true'
+    envFrom:
+      env: {secretRef: {name: '{{ include "keel.fullname" . }}-env'}}
+deployments:
+  server:
+    fullnameOverride: '{{ include "keel.fullname" . }}'
+    selectorLabels: {app.kubernetes.io/name: '{{ .Release.Name }}'}
+    replicas: 2
+    ports: {http: 8080}
+    service:
+      ports: {http: 8080}
+    env:
+      POD_IP: {valueFrom: {fieldRef: {fieldPath: status.podIP}}}
+    envFrom:
+      external: {secretRef: {name: external}}
+    volumes:
+      data: {persistentVolumeClaim: {claimName: '{{ include "keel.fullname" . }}-data'}}
+      config: {configMap: {name: '{{ include "keel.fullname" . }}-config'}}
+      tls: {secret: {secretName: '{{ include "keel.fullname" . }}-tls'}}
+      shared: {secret: {secretName: shared}}
+    volumeMounts:
+      data: /var/lib/server/data
+      config: {mountPath: /etc/server/config, readOnly: true}
+      tls: {mountPath: /run/secrets/tls, readOnly: true}
+      shared: {mountPath: /run/secrets/shared, readOnly: true}
+    resources: {requests: {cpu: 100m, memory: 128Mi}}
+    nodeSelector: {pool: app}
+    serviceAccountName: '{{ include "keel.fullname" . }}-app'
+    terminationGracePeriodSeconds: 45
+    lifecycle:
+      preStop: {exec: {command: [sh, -c, sleep 15]}}
+cronJobs:
+  reindex:
+    schedule: '0 3 * * *'
+    resources: {requests: {cpu: 50m}}
+secrets:
+  env: {stringData: {API_KEY: abc}}
+  tls: {stringData: {tls.crt: x}}
+configMaps:
+  config: {data: {config.yaml: 'a: b'}}
+persistentVolumeClaims:
+  data:
+    accessModes: [ReadWriteOnce]
+    resources: {requests: {storage: 2Gi}}
+serviceAccounts:
+  app: {}

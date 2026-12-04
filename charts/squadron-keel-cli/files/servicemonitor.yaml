@@ -1,0 +1,21 @@
+{{- if .Capabilities.APIVersions.Has "monitoring.coreos.com/v1/ServiceMonitor" }}
+{{- $m := .spec.serviceMonitor }}
+apiVersion: monitoring.coreos.com/v1
+kind: ServiceMonitor
+metadata: {{- include "keel.metadata" (dict "ctx" . "annotations" $m.annotations) | nindent 2 }}
+spec:
+  selector:
+    matchLabels: {{- include "keel.selectorLabels" . | nindent 6 }}
+  namespaceSelector:
+    matchNames:
+      - {{ include "keel.namespace" . }}
+  {{- with $m.targetLabels }}
+  targetLabels: {{- toYaml . | nindent 4 }}
+  {{- end }}
+  endpoints:
+    - port: {{ $m.port | default "prometheus" }}
+      path: {{ $m.path | default "/metrics" }}
+      {{- with include "keel.pick" (list $m "interval" "scrapeTimeout" "honorLabels" "relabelings" "metricRelabelings") }}
+      {{- . | nindent 6 }}
+      {{- end }}
+{{- end }}

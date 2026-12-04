@@ -1,0 +1,9 @@
+apiVersion: v1
+kind: Service
+metadata: {{- include "keel.metadata" (dict "ctx" . "annotations" .spec.service.annotations) | nindent 2 }}
+spec:
+  {{- with include "keel.pick" (list .spec.service "type" "clusterIP" "sessionAffinity" "externalTrafficPolicy" "internalTrafficPolicy" "loadBalancerClass" "publishNotReadyAddresses") }}
+  {{- . | nindent 2 }}
+  {{- end }}
+  selector: {{- include "keel.selectorLabels" . | nindent 4 }}
+  ports: {{- include "keel.list" (dict "items" .spec.service.ports "mode" "servicePort") | nindent 4 }}

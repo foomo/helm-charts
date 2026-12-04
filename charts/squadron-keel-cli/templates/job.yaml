@@ -1,0 +1,1 @@
+{{- include "keel.render" (dict "ctx" $ "kind" "jobs" "file" "job.yaml" "workload" true) }}
