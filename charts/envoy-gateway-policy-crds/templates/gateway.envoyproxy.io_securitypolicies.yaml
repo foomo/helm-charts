@@ -5,7 +5,7 @@ kind: CustomResourceDefinition
 metadata:
   name: securitypolicies.gateway.envoyproxy.io
   labels:
-    {{- include "envoy-gateway.crds.labels" . | nindent 4 }}
+    {{- include "envoy-gateway-policy.crds.labels" . | nindent 4 }}
   {{- with merge (dict) (.Values.crds.annotations | default dict) (dict "controller-gen.kubebuilder.io/version" "v0.20.1") }}
   annotations:
     {{- toYaml . | nindent 4 }}

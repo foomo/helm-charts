@@ -1,7 +1,7 @@
 apiVersion: v2
 type: application
 name: envoy-gateway-crds
-description: Envoy Gateway Custom Resource Definitions (gateway.envoyproxy.io only)
+description: Envoy Gateway core Custom Resource Definitions (Backend, EnvoyProxy, HTTPRouteFilter)
 icon: https://avatars.githubusercontent.com/u/889755?s=200&v=4
 home: https://www.foomo.org
 keywords:

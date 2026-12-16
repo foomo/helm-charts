@@ -66,6 +66,7 @@ schema:
 	@helm-schema -ran -c charts/gateway-crds
 	@helm-schema -ran -c charts/gateway-api-crds
 	@helm-schema -ran -c charts/envoy-gateway-crds
+	@helm-schema -ran -c charts/envoy-gateway-policy-crds
 	@helm-schema -ran -c charts/external-secrets-crds
 	@helm-schema -ran -c charts/cloudnative-pg-crds
 	@helm-schema -ran -c charts/mongodb-kubernetes-crds

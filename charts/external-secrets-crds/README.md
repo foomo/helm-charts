@@ -56,10 +56,3 @@ External Secrets Operator Custom Resource Definitions
 |-----|------|---------|-------------|
 | fullnameOverride | string | `""` | Overrides the chart's computed fullname |
 | nameOverride | string | `""` | Overrides the chart's name |
-
-### RBAC
-
-| Key | Type | Default | Description |
-|-----|------|---------|-------------|
-| rbac | object | `{"aggregate":true}` | RBAC settings |
-| rbac.aggregate | bool | `true` | Create view/edit ClusterRoles that aggregate into the default view, edit and admin roles |

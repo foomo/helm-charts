@@ -83,18 +83,6 @@ crds:
   # @section -- CRDs
   createVoyageAI: true
 
-# @schema
-# type: object
-# @schema
-# -- RBAC settings
-# @section -- RBAC
-rbac:
-  # @schema
-  # type: boolean
-  # @schema
-  # -- Create view/edit ClusterRoles that aggregate into the default view, edit and admin roles
-  # @section -- RBAC
-  aggregate: true
 
 # @schema
 # type: object

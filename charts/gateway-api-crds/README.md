@@ -38,13 +38,6 @@ Gateway API Custom Resource Definitions (standard channel)
 | fullnameOverride | string | `""` | Overrides the chart's computed fullname |
 | nameOverride | string | `""` | Overrides the chart's name |
 
-### RBAC
-
-| Key | Type | Default | Description |
-|-----|------|---------|-------------|
-| rbac | object | `{"aggregate":true}` | RBAC settings |
-| rbac.aggregate | bool | `true` | Create view/edit ClusterRoles that aggregate into the default view, edit and admin roles |
-
 ### Safe Upgrades
 
 | Key | Type | Default | Description |

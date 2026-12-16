@@ -83,21 +83,6 @@
       "title": "nameOverride",
       "type": "string"
     },
-    "rbac": {
-      "additionalProperties": false,
-      "description": "RBAC settings",
-      "properties": {
-        "aggregate": {
-          "default": true,
-          "description": "Create view/edit ClusterRoles that aggregate into the default view, edit and admin roles",
-          "title": "aggregate",
-          "type": "boolean"
-        }
-      },
-      "required": [],
-      "title": "rbac",
-      "type": "object"
-    },
     "safeUpgrades": {
       "additionalProperties": false,
       "description": "Gateway API safe upgrades",
