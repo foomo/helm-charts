@@ -18,5 +18,5 @@ annotations:
     - name: Chart Source
       url: https://github.com/foomo/helm-charts/tree/main/charts/cloudnative-pg-crds
 
-version: 1.0.0
+version: 0.1.0
 appVersion: 0.29.0
