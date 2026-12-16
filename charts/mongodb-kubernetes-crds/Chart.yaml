@@ -1,0 +1,21 @@
+apiVersion: v2
+type: application
+name: mongodb-kubernetes-crds
+description: MongoDB Controllers for Kubernetes Custom Resource Definitions
+icon: https://avatars.githubusercontent.com/u/889755?s=200&v=4
+home: https://www.foomo.org
+keywords:
+  - foomo
+  - crds
+  - mongodb
+sources:
+  - https://github.com/foomo/helm-charts
+annotations:
+  "artifacthub.io/links": |
+    - name: CRD Source
+      url: https://github.com/mongodb/helm-charts/tree/mongodb-kubernetes-1.10.0/charts/mongodb-kubernetes/crds
+    - name: Chart Source
+      url: https://github.com/foomo/helm-charts/tree/main/charts/mongodb-kubernetes-crds
+
+version: 0.1.0
+appVersion: 1.10.0

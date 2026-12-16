@@ -1,0 +1,89 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "additionalProperties": false,
+  "properties": {
+    "crds": {
+      "additionalProperties": false,
+      "description": "CRD settings",
+      "properties": {
+        "annotations": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "description": "Annotations added to every CRD. The default keeps the CRDs, and with them all custom resources, when the release is uninstalled.",
+          "properties": {
+            "helm.sh/resource-policy": {
+              "default": "keep",
+              "description": "Keep the CRDs on uninstall",
+              "title": "helm.sh/resource-policy",
+              "type": "string"
+            }
+          },
+          "required": [],
+          "title": "annotations",
+          "type": "object"
+        },
+        "createBackendTrafficPolicy": {
+          "default": true,
+          "description": "Install the BackendTrafficPolicy CRD. Envoy Gateway skips the matching watch when the CRD is missing",
+          "title": "createBackendTrafficPolicy",
+          "type": "boolean"
+        },
+        "createClientTrafficPolicy": {
+          "default": true,
+          "description": "Install the ClientTrafficPolicy CRD. Envoy Gateway skips the matching watch when the CRD is missing",
+          "title": "createClientTrafficPolicy",
+          "type": "boolean"
+        },
+        "createEnvoyExtensionPolicy": {
+          "default": true,
+          "description": "Install the EnvoyExtensionPolicy CRD. Envoy Gateway skips the matching watch when the CRD is missing",
+          "title": "createEnvoyExtensionPolicy",
+          "type": "boolean"
+        },
+        "createEnvoyPatchPolicy": {
+          "default": true,
+          "description": "Install the EnvoyPatchPolicy CRD. Envoy Gateway skips the matching watch when the CRD is missing",
+          "title": "createEnvoyPatchPolicy",
+          "type": "boolean"
+        },
+        "createSecurityPolicy": {
+          "default": true,
+          "description": "Install the SecurityPolicy CRD. Envoy Gateway skips the matching watch when the CRD is missing",
+          "title": "createSecurityPolicy",
+          "type": "boolean"
+        }
+      },
+      "required": [],
+      "title": "crds",
+      "type": "object"
+    },
+    "extraObjects": {
+      "additionalProperties": true,
+      "description": "Extra k8s manifests to deploy",
+      "required": [],
+      "title": "extraObjects",
+      "type": "object"
+    },
+    "fullnameOverride": {
+      "default": "",
+      "description": "Overrides the chart's computed fullname",
+      "title": "fullnameOverride",
+      "type": "string"
+    },
+    "global": {
+      "description": "Global values are values that can be accessed from any chart or subchart by exactly the same name.",
+      "required": [],
+      "title": "global",
+      "type": "object"
+    },
+    "nameOverride": {
+      "default": "",
+      "description": "Overrides the chart's name",
+      "title": "nameOverride",
+      "type": "string"
+    }
+  },
+  "required": [],
+  "type": "object"
+}

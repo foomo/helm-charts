@@ -1,0 +1,63 @@
+# yaml-language-server: $schema=values.schema.json
+
+# @schema
+# type: string
+# @schema
+# -- Overrides the chart's name
+# @section -- Overrides
+nameOverride: ''
+# @schema
+# type: string
+# @schema
+# -- Overrides the chart's computed fullname
+# @section -- Overrides
+fullnameOverride: ''
+
+# @schema
+# type: object
+# @schema
+# -- CRD settings
+# @section -- CRDs
+crds:
+  # @schema
+  # type: object
+  # additionalProperties:
+  #   type: string
+  # @schema
+  # -- Annotations added to every CRD. The default keeps the CRDs, and with them all custom resources, when the release is uninstalled.
+  # @section -- CRDs
+  annotations:
+    # @schema
+    # type: string
+    # required: false
+    # @schema
+    # -- Keep the CRDs on uninstall
+    # @section -- CRDs
+    helm.sh/resource-policy: keep
+  # @schema
+  # type: boolean
+  # @schema
+  # -- Install the Backend CRD. Envoy Gateway skips the matching watch when the CRD is missing
+  # @section -- CRDs
+  createBackend: true
+  # @schema
+  # type: boolean
+  # @schema
+  # -- Install the EnvoyProxy CRD. Envoy Gateway skips the matching watch when the CRD is missing
+  # @section -- CRDs
+  createEnvoyProxy: true
+  # @schema
+  # type: boolean
+  # @schema
+  # -- Install the HTTPRouteFilter CRD. Envoy Gateway skips the matching watch when the CRD is missing
+  # @section -- CRDs
+  createHTTPRouteFilter: true
+
+
+# @schema
+# type: object
+# additionalProperties: true
+# @schema
+# -- Extra k8s manifests to deploy
+# @section -- General
+extraObjects: {}

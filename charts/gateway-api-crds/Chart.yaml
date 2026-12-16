@@ -1,0 +1,21 @@
+apiVersion: v2
+type: application
+name: gateway-api-crds
+description: Gateway API Custom Resource Definitions (standard channel)
+icon: https://avatars.githubusercontent.com/u/889755?s=200&v=4
+home: https://www.foomo.org
+keywords:
+  - foomo
+  - crds
+  - gateway-api
+sources:
+  - https://github.com/foomo/helm-charts
+annotations:
+  "artifacthub.io/links": |
+    - name: CRD Source
+      url: https://github.com/kubernetes-sigs/gateway-api/releases/tag/v1.5.1
+    - name: Chart Source
+      url: https://github.com/foomo/helm-charts/tree/main/charts/gateway-api-crds
+
+version: 0.1.0
+appVersion: v1.5.1

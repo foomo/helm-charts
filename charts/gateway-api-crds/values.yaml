@@ -1,0 +1,88 @@
+# yaml-language-server: $schema=values.schema.json
+
+# @schema
+# type: string
+# @schema
+# -- Overrides the chart's name
+# @section -- Overrides
+nameOverride: ''
+# @schema
+# type: string
+# @schema
+# -- Overrides the chart's computed fullname
+# @section -- Overrides
+fullnameOverride: ''
+
+# @schema
+# type: object
+# @schema
+# -- CRD settings
+# @section -- CRDs
+crds:
+  # @schema
+  # type: object
+  # additionalProperties:
+  #   type: string
+  # @schema
+  # -- Annotations added to every CRD. The default keeps the CRDs, and with them all custom resources, when the release is uninstalled.
+  # @section -- CRDs
+  annotations:
+    # @schema
+    # type: string
+    # required: false
+    # @schema
+    # -- Keep the CRDs on uninstall
+    # @section -- CRDs
+    helm.sh/resource-policy: keep
+  # @schema
+  # type: boolean
+  # @schema
+  # -- Install the BackendTLSPolicy CRD. Optional in the Gateway API spec; check that your controller tolerates its absence (Envoy Gateway requires it)
+  # @section -- CRDs
+  createBackendTLSPolicy: true
+  # @schema
+  # type: boolean
+  # @schema
+  # -- Install the GRPCRoute CRD. Optional in the Gateway API spec; check that your controller tolerates its absence (Envoy Gateway requires it)
+  # @section -- CRDs
+  createGRPCRoute: true
+  # @schema
+  # type: boolean
+  # @schema
+  # -- Install the ListenerSet CRD. Optional in the Gateway API spec; check that your controller tolerates its absence (Envoy Gateway requires it)
+  # @section -- CRDs
+  createListenerSet: true
+  # @schema
+  # type: boolean
+  # @schema
+  # -- Install the ReferenceGrant CRD. Optional in the Gateway API spec; check that your controller tolerates its absence (Envoy Gateway requires it)
+  # @section -- CRDs
+  createReferenceGrant: true
+  # @schema
+  # type: boolean
+  # @schema
+  # -- Install the TLSRoute CRD. Optional in the Gateway API spec; check that your controller tolerates its absence (Envoy Gateway requires it)
+  # @section -- CRDs
+  createTLSRoute: true
+
+
+# @schema
+# type: object
+# @schema
+# -- Gateway API safe upgrades
+# @section -- Safe Upgrades
+safeUpgrades:
+  # @schema
+  # type: boolean
+  # @schema
+  # -- Install the ValidatingAdmissionPolicy and binding that block experimental CRDs on top of standard ones and downgrades below v1.5.0
+  # @section -- Safe Upgrades
+  enabled: true
+
+# @schema
+# type: object
+# additionalProperties: true
+# @schema
+# -- Extra k8s manifests to deploy
+# @section -- General
+extraObjects: {}

@@ -1,0 +1,107 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "additionalProperties": false,
+  "properties": {
+    "crds": {
+      "additionalProperties": false,
+      "description": "CRD settings",
+      "properties": {
+        "annotations": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "description": "Annotations added to every CRD. The default keeps the CRDs, and with them all custom resources, when the release is uninstalled.",
+          "properties": {
+            "helm.sh/resource-policy": {
+              "default": "keep",
+              "description": "Keep the CRDs on uninstall",
+              "title": "helm.sh/resource-policy",
+              "type": "string"
+            }
+          },
+          "required": [],
+          "title": "annotations",
+          "type": "object"
+        },
+        "createClusterMongoDBRole": {
+          "default": true,
+          "description": "Install the ClusterMongoDBRole CRD. Disable only if the operator does not watch it (operator.watchedResources, operator.enableClusterMongoDBRoles, multiCluster)",
+          "title": "createClusterMongoDBRole",
+          "type": "boolean"
+        },
+        "createMongoDB": {
+          "default": true,
+          "description": "Install the MongoDB CRD. Disable only if the operator does not watch it (operator.watchedResources, operator.enableClusterMongoDBRoles, multiCluster)",
+          "title": "createMongoDB",
+          "type": "boolean"
+        },
+        "createMongoDBCommunity": {
+          "default": true,
+          "description": "Install the MongoDBCommunity CRD. Disable only if the operator does not watch it (operator.watchedResources, operator.enableClusterMongoDBRoles, multiCluster)",
+          "title": "createMongoDBCommunity",
+          "type": "boolean"
+        },
+        "createMongoDBMultiCluster": {
+          "default": true,
+          "description": "Install the MongoDBMultiCluster CRD. Disable only if the operator does not watch it (operator.watchedResources, operator.enableClusterMongoDBRoles, multiCluster)",
+          "title": "createMongoDBMultiCluster",
+          "type": "boolean"
+        },
+        "createMongoDBOpsManager": {
+          "default": true,
+          "description": "Install the MongoDBOpsManager CRD. Disable only if the operator does not watch it (operator.watchedResources, operator.enableClusterMongoDBRoles, multiCluster)",
+          "title": "createMongoDBOpsManager",
+          "type": "boolean"
+        },
+        "createMongoDBSearch": {
+          "default": true,
+          "description": "Install the MongoDBSearch CRD. Disable only if the operator does not watch it (operator.watchedResources, operator.enableClusterMongoDBRoles, multiCluster)",
+          "title": "createMongoDBSearch",
+          "type": "boolean"
+        },
+        "createMongoDBUser": {
+          "default": true,
+          "description": "Install the MongoDBUser CRD. Disable only if the operator does not watch it (operator.watchedResources, operator.enableClusterMongoDBRoles, multiCluster)",
+          "title": "createMongoDBUser",
+          "type": "boolean"
+        },
+        "createVoyageAI": {
+          "default": true,
+          "description": "Install the VoyageAI CRD. Disable only if the operator does not watch it (operator.watchedResources, operator.enableClusterMongoDBRoles, multiCluster)",
+          "title": "createVoyageAI",
+          "type": "boolean"
+        }
+      },
+      "required": [],
+      "title": "crds",
+      "type": "object"
+    },
+    "extraObjects": {
+      "additionalProperties": true,
+      "description": "Extra k8s manifests to deploy",
+      "required": [],
+      "title": "extraObjects",
+      "type": "object"
+    },
+    "fullnameOverride": {
+      "default": "",
+      "description": "Overrides the chart's computed fullname",
+      "title": "fullnameOverride",
+      "type": "string"
+    },
+    "global": {
+      "description": "Global values are values that can be accessed from any chart or subchart by exactly the same name.",
+      "required": [],
+      "title": "global",
+      "type": "object"
+    },
+    "nameOverride": {
+      "default": "",
+      "description": "Overrides the chart's name",
+      "title": "nameOverride",
+      "type": "string"
+    }
+  },
+  "required": [],
+  "type": "object"
+}

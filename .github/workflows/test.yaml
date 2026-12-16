@@ -47,3 +47,23 @@ jobs:
               echo "Documentation not up to date. Please run `make schema` and commit changes!" >&2
               exit 1
           fi
+
+  install-crds:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      # https://github.com/actions/checkout/releases
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      # https://github.com/jdx/mise-action/releases
+      - uses: jdx/mise-action@d5574b52816a478f9d4e6529a3f6ff17a8a36785 # v5.2.8
+
+      # https://github.com/helm/kind-action/releases
+      - uses: helm/kind-action@ea822c7bf1874f08e5a491df991c228edffc3376 # v1.15.2
+
+      # A real install stores the release in a Secret, which fails above the 1 MiB limit
+      - name: Install CRD charts
+        run: |
+          for dir in ./charts/*-crds; do
+            helm install "$(basename "${dir}")" "${dir}" --wait
+          done

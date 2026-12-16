@@ -162,4 +162,3 @@ Helm chart for the Sesamy Umami integration.
 | Key | Type | Default | Description |
 |-----|------|---------|-------------|
 | rbac.enabled | bool | `false` | Create PodSecurityPolicy. |
-
