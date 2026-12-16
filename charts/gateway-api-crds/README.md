@@ -16,9 +16,14 @@ Gateway API Custom Resource Definitions (standard channel)
 
 | Key | Type | Default | Description |
 |-----|------|---------|-------------|
-| crds | object | `{"annotations":{"helm.sh/resource-policy":"keep"}}` | CRD settings |
+| crds | object | `{"annotations":{"helm.sh/resource-policy":"keep"},"createBackendTLSPolicy":true,"createGRPCRoute":true,"createListenerSet":true,"createReferenceGrant":true,"createTLSRoute":true}` | CRD settings |
 | crds.annotations | object | `{"helm.sh/resource-policy":"keep"}` | Annotations added to every CRD. The default keeps the CRDs, and with them all custom resources, when the release is uninstalled. |
 | crds.annotations."helm.sh/resource-policy" | string | `"keep"` | Keep the CRDs on uninstall |
+| crds.createBackendTLSPolicy | bool | `true` | Install the BackendTLSPolicy CRD. Optional in the Gateway API spec; check that your controller tolerates its absence (Envoy Gateway requires it) |
+| crds.createGRPCRoute | bool | `true` | Install the GRPCRoute CRD. Optional in the Gateway API spec; check that your controller tolerates its absence (Envoy Gateway requires it) |
+| crds.createListenerSet | bool | `true` | Install the ListenerSet CRD. Optional in the Gateway API spec; check that your controller tolerates its absence (Envoy Gateway requires it) |
+| crds.createReferenceGrant | bool | `true` | Install the ReferenceGrant CRD. Optional in the Gateway API spec; check that your controller tolerates its absence (Envoy Gateway requires it) |
+| crds.createTLSRoute | bool | `true` | Install the TLSRoute CRD. Optional in the Gateway API spec; check that your controller tolerates its absence (Envoy Gateway requires it) |
 
 ### General
 

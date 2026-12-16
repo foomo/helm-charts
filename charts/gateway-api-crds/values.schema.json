@@ -22,6 +22,36 @@
           "required": [],
           "title": "annotations",
           "type": "object"
+        },
+        "createBackendTLSPolicy": {
+          "default": true,
+          "description": "Install the BackendTLSPolicy CRD. Optional in the Gateway API spec; check that your controller tolerates its absence (Envoy Gateway requires it)",
+          "title": "createBackendTLSPolicy",
+          "type": "boolean"
+        },
+        "createGRPCRoute": {
+          "default": true,
+          "description": "Install the GRPCRoute CRD. Optional in the Gateway API spec; check that your controller tolerates its absence (Envoy Gateway requires it)",
+          "title": "createGRPCRoute",
+          "type": "boolean"
+        },
+        "createListenerSet": {
+          "default": true,
+          "description": "Install the ListenerSet CRD. Optional in the Gateway API spec; check that your controller tolerates its absence (Envoy Gateway requires it)",
+          "title": "createListenerSet",
+          "type": "boolean"
+        },
+        "createReferenceGrant": {
+          "default": true,
+          "description": "Install the ReferenceGrant CRD. Optional in the Gateway API spec; check that your controller tolerates its absence (Envoy Gateway requires it)",
+          "title": "createReferenceGrant",
+          "type": "boolean"
+        },
+        "createTLSRoute": {
+          "default": true,
+          "description": "Install the TLSRoute CRD. Optional in the Gateway API spec; check that your controller tolerates its absence (Envoy Gateway requires it)",
+          "title": "createTLSRoute",
+          "type": "boolean"
         }
       },
       "required": [],

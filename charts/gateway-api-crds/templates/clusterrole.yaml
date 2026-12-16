@@ -13,14 +13,24 @@ rules:
   - apiGroups:
       - gateway.networking.k8s.io
     resources:
+      {{- if .Values.crds.createBackendTLSPolicy }}
       - backendtlspolicies
+      {{- end }}
       - gatewayclasses
       - gateways
+      {{- if .Values.crds.createGRPCRoute }}
       - grpcroutes
+      {{- end }}
       - httproutes
+      {{- if .Values.crds.createListenerSet }}
       - listenersets
+      {{- end }}
+      {{- if .Values.crds.createReferenceGrant }}
       - referencegrants
+      {{- end }}
+      {{- if .Values.crds.createTLSRoute }}
       - tlsroutes
+      {{- end }}
     verbs: [get, list, watch]
 ---
 apiVersion: rbac.authorization.k8s.io/v1
@@ -35,13 +45,23 @@ rules:
   - apiGroups:
       - gateway.networking.k8s.io
     resources:
+      {{- if .Values.crds.createBackendTLSPolicy }}
       - backendtlspolicies
+      {{- end }}
       - gatewayclasses
       - gateways
+      {{- if .Values.crds.createGRPCRoute }}
       - grpcroutes
+      {{- end }}
       - httproutes
+      {{- if .Values.crds.createListenerSet }}
       - listenersets
+      {{- end }}
+      {{- if .Values.crds.createReferenceGrant }}
       - referencegrants
+      {{- end }}
+      {{- if .Values.crds.createTLSRoute }}
       - tlsroutes
+      {{- end }}
     verbs: [create, delete, deletecollection, patch, update]
 {{- end }}

@@ -34,6 +34,36 @@ crds:
     # -- Keep the CRDs on uninstall
     # @section -- CRDs
     helm.sh/resource-policy: keep
+  # @schema
+  # type: boolean
+  # @schema
+  # -- Install the BackendTLSPolicy CRD. Optional in the Gateway API spec; check that your controller tolerates its absence (Envoy Gateway requires it)
+  # @section -- CRDs
+  createBackendTLSPolicy: true
+  # @schema
+  # type: boolean
+  # @schema
+  # -- Install the GRPCRoute CRD. Optional in the Gateway API spec; check that your controller tolerates its absence (Envoy Gateway requires it)
+  # @section -- CRDs
+  createGRPCRoute: true
+  # @schema
+  # type: boolean
+  # @schema
+  # -- Install the ListenerSet CRD. Optional in the Gateway API spec; check that your controller tolerates its absence (Envoy Gateway requires it)
+  # @section -- CRDs
+  createListenerSet: true
+  # @schema
+  # type: boolean
+  # @schema
+  # -- Install the ReferenceGrant CRD. Optional in the Gateway API spec; check that your controller tolerates its absence (Envoy Gateway requires it)
+  # @section -- CRDs
+  createReferenceGrant: true
+  # @schema
+  # type: boolean
+  # @schema
+  # -- Install the TLSRoute CRD. Optional in the Gateway API spec; check that your controller tolerates its absence (Envoy Gateway requires it)
+  # @section -- CRDs
+  createTLSRoute: true
 
 # @schema
 # type: object

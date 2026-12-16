@@ -16,9 +16,17 @@ MongoDB Controllers for Kubernetes Custom Resource Definitions
 
 | Key | Type | Default | Description |
 |-----|------|---------|-------------|
-| crds | object | `{"annotations":{"helm.sh/resource-policy":"keep"}}` | CRD settings |
+| crds | object | `{"annotations":{"helm.sh/resource-policy":"keep"},"createClusterMongoDBRole":true,"createMongoDB":true,"createMongoDBCommunity":true,"createMongoDBMultiCluster":true,"createMongoDBOpsManager":true,"createMongoDBSearch":true,"createMongoDBUser":true,"createVoyageAI":true}` | CRD settings |
 | crds.annotations | object | `{"helm.sh/resource-policy":"keep"}` | Annotations added to every CRD. The default keeps the CRDs, and with them all custom resources, when the release is uninstalled. |
 | crds.annotations."helm.sh/resource-policy" | string | `"keep"` | Keep the CRDs on uninstall |
+| crds.createClusterMongoDBRole | bool | `true` | Install the ClusterMongoDBRole CRD. Disable only if the operator does not watch it (operator.watchedResources, operator.enableClusterMongoDBRoles, multiCluster) |
+| crds.createMongoDB | bool | `true` | Install the MongoDB CRD. Disable only if the operator does not watch it (operator.watchedResources, operator.enableClusterMongoDBRoles, multiCluster) |
+| crds.createMongoDBCommunity | bool | `true` | Install the MongoDBCommunity CRD. Disable only if the operator does not watch it (operator.watchedResources, operator.enableClusterMongoDBRoles, multiCluster) |
+| crds.createMongoDBMultiCluster | bool | `true` | Install the MongoDBMultiCluster CRD. Disable only if the operator does not watch it (operator.watchedResources, operator.enableClusterMongoDBRoles, multiCluster) |
+| crds.createMongoDBOpsManager | bool | `true` | Install the MongoDBOpsManager CRD. Disable only if the operator does not watch it (operator.watchedResources, operator.enableClusterMongoDBRoles, multiCluster) |
+| crds.createMongoDBSearch | bool | `true` | Install the MongoDBSearch CRD. Disable only if the operator does not watch it (operator.watchedResources, operator.enableClusterMongoDBRoles, multiCluster) |
+| crds.createMongoDBUser | bool | `true` | Install the MongoDBUser CRD. Disable only if the operator does not watch it (operator.watchedResources, operator.enableClusterMongoDBRoles, multiCluster) |
+| crds.createVoyageAI | bool | `true` | Install the VoyageAI CRD. Disable only if the operator does not watch it (operator.watchedResources, operator.enableClusterMongoDBRoles, multiCluster) |
 
 ### General
 

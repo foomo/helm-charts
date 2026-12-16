@@ -34,6 +34,54 @@ crds:
     # -- Keep the CRDs on uninstall
     # @section -- CRDs
     helm.sh/resource-policy: keep
+  # @schema
+  # type: boolean
+  # @schema
+  # -- Install the ClusterMongoDBRole CRD. Disable only if the operator does not watch it (operator.watchedResources, operator.enableClusterMongoDBRoles, multiCluster)
+  # @section -- CRDs
+  createClusterMongoDBRole: true
+  # @schema
+  # type: boolean
+  # @schema
+  # -- Install the MongoDB CRD. Disable only if the operator does not watch it (operator.watchedResources, operator.enableClusterMongoDBRoles, multiCluster)
+  # @section -- CRDs
+  createMongoDB: true
+  # @schema
+  # type: boolean
+  # @schema
+  # -- Install the MongoDBCommunity CRD. Disable only if the operator does not watch it (operator.watchedResources, operator.enableClusterMongoDBRoles, multiCluster)
+  # @section -- CRDs
+  createMongoDBCommunity: true
+  # @schema
+  # type: boolean
+  # @schema
+  # -- Install the MongoDBMultiCluster CRD. Disable only if the operator does not watch it (operator.watchedResources, operator.enableClusterMongoDBRoles, multiCluster)
+  # @section -- CRDs
+  createMongoDBMultiCluster: true
+  # @schema
+  # type: boolean
+  # @schema
+  # -- Install the MongoDBOpsManager CRD. Disable only if the operator does not watch it (operator.watchedResources, operator.enableClusterMongoDBRoles, multiCluster)
+  # @section -- CRDs
+  createMongoDBOpsManager: true
+  # @schema
+  # type: boolean
+  # @schema
+  # -- Install the MongoDBSearch CRD. Disable only if the operator does not watch it (operator.watchedResources, operator.enableClusterMongoDBRoles, multiCluster)
+  # @section -- CRDs
+  createMongoDBSearch: true
+  # @schema
+  # type: boolean
+  # @schema
+  # -- Install the MongoDBUser CRD. Disable only if the operator does not watch it (operator.watchedResources, operator.enableClusterMongoDBRoles, multiCluster)
+  # @section -- CRDs
+  createMongoDBUser: true
+  # @schema
+  # type: boolean
+  # @schema
+  # -- Install the VoyageAI CRD. Disable only if the operator does not watch it (operator.watchedResources, operator.enableClusterMongoDBRoles, multiCluster)
+  # @section -- CRDs
+  createVoyageAI: true
 
 # @schema
 # type: object

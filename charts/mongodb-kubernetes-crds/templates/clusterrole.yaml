@@ -10,26 +10,48 @@ metadata:
     rbac.authorization.k8s.io/aggregate-to-edit: "true"
     rbac.authorization.k8s.io/aggregate-to-admin: "true"
 rules:
+  {{- if .Values.crds.createVoyageAI }}
   - apiGroups:
       - ai.mongodb.com
     resources:
+      {{- if .Values.crds.createVoyageAI }}
       - voyageais
+      {{- end }}
     verbs: [get, list, watch]
+  {{- end }}
+  {{- if or .Values.crds.createClusterMongoDBRole .Values.crds.createMongoDB .Values.crds.createMongoDBMultiCluster .Values.crds.createMongoDBOpsManager .Values.crds.createMongoDBSearch .Values.crds.createMongoDBUser }}
   - apiGroups:
       - mongodb.com
     resources:
+      {{- if .Values.crds.createClusterMongoDBRole }}
       - clustermongodbroles
+      {{- end }}
+      {{- if .Values.crds.createMongoDB }}
       - mongodb
+      {{- end }}
+      {{- if .Values.crds.createMongoDBMultiCluster }}
       - mongodbmulticluster
+      {{- end }}
+      {{- if .Values.crds.createMongoDBSearch }}
       - mongodbsearch
+      {{- end }}
+      {{- if .Values.crds.createMongoDBUser }}
       - mongodbusers
+      {{- end }}
+      {{- if .Values.crds.createMongoDBOpsManager }}
       - opsmanagers
+      {{- end }}
     verbs: [get, list, watch]
+  {{- end }}
+  {{- if .Values.crds.createMongoDBCommunity }}
   - apiGroups:
       - mongodbcommunity.mongodb.com
     resources:
+      {{- if .Values.crds.createMongoDBCommunity }}
       - mongodbcommunity
+      {{- end }}
     verbs: [get, list, watch]
+  {{- end }}
 ---
 apiVersion: rbac.authorization.k8s.io/v1
 kind: ClusterRole
@@ -40,24 +62,46 @@ metadata:
     rbac.authorization.k8s.io/aggregate-to-edit: "true"
     rbac.authorization.k8s.io/aggregate-to-admin: "true"
 rules:
+  {{- if .Values.crds.createVoyageAI }}
   - apiGroups:
       - ai.mongodb.com
     resources:
+      {{- if .Values.crds.createVoyageAI }}
       - voyageais
+      {{- end }}
     verbs: [create, delete, deletecollection, patch, update]
+  {{- end }}
+  {{- if or .Values.crds.createClusterMongoDBRole .Values.crds.createMongoDB .Values.crds.createMongoDBMultiCluster .Values.crds.createMongoDBOpsManager .Values.crds.createMongoDBSearch .Values.crds.createMongoDBUser }}
   - apiGroups:
       - mongodb.com
     resources:
+      {{- if .Values.crds.createClusterMongoDBRole }}
       - clustermongodbroles
+      {{- end }}
+      {{- if .Values.crds.createMongoDB }}
       - mongodb
+      {{- end }}
+      {{- if .Values.crds.createMongoDBMultiCluster }}
       - mongodbmulticluster
+      {{- end }}
+      {{- if .Values.crds.createMongoDBSearch }}
       - mongodbsearch
+      {{- end }}
+      {{- if .Values.crds.createMongoDBUser }}
       - mongodbusers
+      {{- end }}
+      {{- if .Values.crds.createMongoDBOpsManager }}
       - opsmanagers
+      {{- end }}
     verbs: [create, delete, deletecollection, patch, update]
+  {{- end }}
+  {{- if .Values.crds.createMongoDBCommunity }}
   - apiGroups:
       - mongodbcommunity.mongodb.com
     resources:
+      {{- if .Values.crds.createMongoDBCommunity }}
       - mongodbcommunity
+      {{- end }}
     verbs: [create, delete, deletecollection, patch, update]
+  {{- end }}
 {{- end }}

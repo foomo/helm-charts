@@ -22,6 +22,54 @@
           "required": [],
           "title": "annotations",
           "type": "object"
+        },
+        "createBackend": {
+          "default": true,
+          "description": "Install the Backend CRD. Envoy Gateway skips the matching watch when the CRD is missing",
+          "title": "createBackend",
+          "type": "boolean"
+        },
+        "createBackendTrafficPolicy": {
+          "default": true,
+          "description": "Install the BackendTrafficPolicy CRD. Envoy Gateway skips the matching watch when the CRD is missing",
+          "title": "createBackendTrafficPolicy",
+          "type": "boolean"
+        },
+        "createClientTrafficPolicy": {
+          "default": true,
+          "description": "Install the ClientTrafficPolicy CRD. Envoy Gateway skips the matching watch when the CRD is missing",
+          "title": "createClientTrafficPolicy",
+          "type": "boolean"
+        },
+        "createEnvoyExtensionPolicy": {
+          "default": true,
+          "description": "Install the EnvoyExtensionPolicy CRD. Envoy Gateway skips the matching watch when the CRD is missing",
+          "title": "createEnvoyExtensionPolicy",
+          "type": "boolean"
+        },
+        "createEnvoyPatchPolicy": {
+          "default": true,
+          "description": "Install the EnvoyPatchPolicy CRD. Envoy Gateway skips the matching watch when the CRD is missing",
+          "title": "createEnvoyPatchPolicy",
+          "type": "boolean"
+        },
+        "createEnvoyProxy": {
+          "default": true,
+          "description": "Install the EnvoyProxy CRD. Envoy Gateway skips the matching watch when the CRD is missing",
+          "title": "createEnvoyProxy",
+          "type": "boolean"
+        },
+        "createHTTPRouteFilter": {
+          "default": true,
+          "description": "Install the HTTPRouteFilter CRD. Envoy Gateway skips the matching watch when the CRD is missing",
+          "title": "createHTTPRouteFilter",
+          "type": "boolean"
+        },
+        "createSecurityPolicy": {
+          "default": true,
+          "description": "Install the SecurityPolicy CRD. Envoy Gateway skips the matching watch when the CRD is missing",
+          "title": "createSecurityPolicy",
+          "type": "boolean"
         }
       },
       "required": [],

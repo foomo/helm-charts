@@ -34,6 +34,54 @@ crds:
     # -- Keep the CRDs on uninstall
     # @section -- CRDs
     helm.sh/resource-policy: keep
+  # @schema
+  # type: boolean
+  # @schema
+  # -- Install the Backend CRD. Envoy Gateway skips the matching watch when the CRD is missing
+  # @section -- CRDs
+  createBackend: true
+  # @schema
+  # type: boolean
+  # @schema
+  # -- Install the BackendTrafficPolicy CRD. Envoy Gateway skips the matching watch when the CRD is missing
+  # @section -- CRDs
+  createBackendTrafficPolicy: true
+  # @schema
+  # type: boolean
+  # @schema
+  # -- Install the ClientTrafficPolicy CRD. Envoy Gateway skips the matching watch when the CRD is missing
+  # @section -- CRDs
+  createClientTrafficPolicy: true
+  # @schema
+  # type: boolean
+  # @schema
+  # -- Install the EnvoyExtensionPolicy CRD. Envoy Gateway skips the matching watch when the CRD is missing
+  # @section -- CRDs
+  createEnvoyExtensionPolicy: true
+  # @schema
+  # type: boolean
+  # @schema
+  # -- Install the EnvoyPatchPolicy CRD. Envoy Gateway skips the matching watch when the CRD is missing
+  # @section -- CRDs
+  createEnvoyPatchPolicy: true
+  # @schema
+  # type: boolean
+  # @schema
+  # -- Install the EnvoyProxy CRD. Envoy Gateway skips the matching watch when the CRD is missing
+  # @section -- CRDs
+  createEnvoyProxy: true
+  # @schema
+  # type: boolean
+  # @schema
+  # -- Install the HTTPRouteFilter CRD. Envoy Gateway skips the matching watch when the CRD is missing
+  # @section -- CRDs
+  createHTTPRouteFilter: true
+  # @schema
+  # type: boolean
+  # @schema
+  # -- Install the SecurityPolicy CRD. Envoy Gateway skips the matching watch when the CRD is missing
+  # @section -- CRDs
+  createSecurityPolicy: true
 
 # @schema
 # type: object

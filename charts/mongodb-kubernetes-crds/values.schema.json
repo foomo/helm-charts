@@ -22,6 +22,54 @@
           "required": [],
           "title": "annotations",
           "type": "object"
+        },
+        "createClusterMongoDBRole": {
+          "default": true,
+          "description": "Install the ClusterMongoDBRole CRD. Disable only if the operator does not watch it (operator.watchedResources, operator.enableClusterMongoDBRoles, multiCluster)",
+          "title": "createClusterMongoDBRole",
+          "type": "boolean"
+        },
+        "createMongoDB": {
+          "default": true,
+          "description": "Install the MongoDB CRD. Disable only if the operator does not watch it (operator.watchedResources, operator.enableClusterMongoDBRoles, multiCluster)",
+          "title": "createMongoDB",
+          "type": "boolean"
+        },
+        "createMongoDBCommunity": {
+          "default": true,
+          "description": "Install the MongoDBCommunity CRD. Disable only if the operator does not watch it (operator.watchedResources, operator.enableClusterMongoDBRoles, multiCluster)",
+          "title": "createMongoDBCommunity",
+          "type": "boolean"
+        },
+        "createMongoDBMultiCluster": {
+          "default": true,
+          "description": "Install the MongoDBMultiCluster CRD. Disable only if the operator does not watch it (operator.watchedResources, operator.enableClusterMongoDBRoles, multiCluster)",
+          "title": "createMongoDBMultiCluster",
+          "type": "boolean"
+        },
+        "createMongoDBOpsManager": {
+          "default": true,
+          "description": "Install the MongoDBOpsManager CRD. Disable only if the operator does not watch it (operator.watchedResources, operator.enableClusterMongoDBRoles, multiCluster)",
+          "title": "createMongoDBOpsManager",
+          "type": "boolean"
+        },
+        "createMongoDBSearch": {
+          "default": true,
+          "description": "Install the MongoDBSearch CRD. Disable only if the operator does not watch it (operator.watchedResources, operator.enableClusterMongoDBRoles, multiCluster)",
+          "title": "createMongoDBSearch",
+          "type": "boolean"
+        },
+        "createMongoDBUser": {
+          "default": true,
+          "description": "Install the MongoDBUser CRD. Disable only if the operator does not watch it (operator.watchedResources, operator.enableClusterMongoDBRoles, multiCluster)",
+          "title": "createMongoDBUser",
+          "type": "boolean"
+        },
+        "createVoyageAI": {
+          "default": true,
+          "description": "Install the VoyageAI CRD. Disable only if the operator does not watch it (operator.watchedResources, operator.enableClusterMongoDBRoles, multiCluster)",
+          "title": "createVoyageAI",
+          "type": "boolean"
         }
       },
       "required": [],
