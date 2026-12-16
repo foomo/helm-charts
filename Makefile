@@ -70,6 +70,8 @@ schema:
 	@helm-schema -ran -c charts/external-secrets-crds
 	@helm-schema -ran -c charts/cloudnative-pg-crds
 	@helm-schema -ran -c charts/mongodb-kubernetes-crds
+	@helm-schema -ran -c charts/grafana-operator-crds
+	@helm-schema -ran -c charts/alloy-crds
 	@helm-schema -ran -c charts/contentserver -k additionalProperties
 	@helm-schema -ran -c charts/squadron-server
 	@helm-schema -ran -c charts/squadron-cronjob

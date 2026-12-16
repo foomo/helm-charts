@@ -1,0 +1,22 @@
+apiVersion: v2
+type: application
+name: alloy-crds
+description: Grafana Alloy Operator Custom Resource Definitions
+icon: https://avatars.githubusercontent.com/u/889755?s=200&v=4
+home: https://www.foomo.org
+keywords:
+  - foomo
+  - crds
+  - grafana
+  - alloy
+sources:
+  - https://github.com/foomo/helm-charts
+annotations:
+  "artifacthub.io/links": |
+    - name: CRD Source
+      url: https://github.com/grafana/alloy-operator/tree/alloy-crd-1.0.1/charts/alloy-crd/crds
+    - name: Chart Source
+      url: https://github.com/foomo/helm-charts/tree/main/charts/alloy-crds
+
+version: 0.1.0
+appVersion: 1.0.1
