@@ -1237,6 +1237,32 @@ entries:
     urls:
     - https://github.com/foomo/helm-charts/releases/download/blank-0.1.0/blank-0.1.0.tgz
     version: 0.1.0
+  cloudnative-pg-crds:
+  - annotations:
+      artifacthub.io/links: |
+        - name: CRD Source
+          url: https://github.com/cloudnative-pg/charts/blob/cloudnative-pg-v0.29.0/charts/cloudnative-pg/templates/crds/crds.yaml
+        - name: Chart Source
+          url: https://github.com/foomo/helm-charts/tree/main/charts/cloudnative-pg-crds
+    apiVersion: v2
+    appVersion: 0.29.0
+    created: "2026-12-16T07:45:10.290741435Z"
+    description: CloudNativePG Custom Resource Definitions
+    digest: d1721cf79994b110bba0f908245c611da4295e84b424625c7104122bd5cd64f0
+    home: https://www.foomo.org
+    icon: https://avatars.githubusercontent.com/u/889755?s=200&v=4
+    keywords:
+    - foomo
+    - crds
+    - cloudnative-pg
+    - postgresql
+    name: cloudnative-pg-crds
+    sources:
+    - https://github.com/foomo/helm-charts
+    type: application
+    urls:
+    - https://github.com/foomo/helm-charts/releases/download/cloudnative-pg-crds-0.1.0/cloudnative-pg-crds-0.1.0.tgz
+    version: 0.1.0
   contentserver:
   - annotations:
       artifacthub.io/links: |
@@ -1969,6 +1995,108 @@ entries:
     urls:
     - https://github.com/foomo/helm-charts/releases/download/csp-reporter-0.1.0/csp-reporter-0.1.0.tgz
     version: 0.1.0
+  envoy-gateway-crds:
+  - annotations:
+      artifacthub.io/links: |
+        - name: CRD Source
+          url: https://github.com/envoyproxy/gateway/tree/v1.8.3/charts/gateway-crds-helm
+        - name: Chart Source
+          url: https://github.com/foomo/helm-charts/tree/main/charts/envoy-gateway-crds
+    apiVersion: v2
+    appVersion: v1.8.3
+    created: "2026-12-16T07:45:10.515985869Z"
+    description: Envoy Gateway core Custom Resource Definitions (Backend, EnvoyProxy,
+      HTTPRouteFilter)
+    digest: fcf54ce2e49f453f422a5c83140abc5f58c754182937d3d019cb81045a4fc8e4
+    home: https://www.foomo.org
+    icon: https://avatars.githubusercontent.com/u/889755?s=200&v=4
+    keywords:
+    - foomo
+    - crds
+    - envoy-gateway
+    name: envoy-gateway-crds
+    sources:
+    - https://github.com/foomo/helm-charts
+    type: application
+    urls:
+    - https://github.com/foomo/helm-charts/releases/download/envoy-gateway-crds-0.1.0/envoy-gateway-crds-0.1.0.tgz
+    version: 0.1.0
+  envoy-gateway-policy-crds:
+  - annotations:
+      artifacthub.io/links: |
+        - name: CRD Source
+          url: https://github.com/envoyproxy/gateway/tree/v1.8.3/charts/gateway-crds-helm
+        - name: Chart Source
+          url: https://github.com/foomo/helm-charts/tree/main/charts/envoy-gateway-policy-crds
+    apiVersion: v2
+    appVersion: v1.8.3
+    created: "2026-12-16T07:45:10.696333087Z"
+    description: Envoy Gateway policy Custom Resource Definitions (BackendTrafficPolicy,
+      ClientTrafficPolicy, EnvoyExtensionPolicy, EnvoyPatchPolicy, SecurityPolicy)
+    digest: 9dd3148f4f5657de3dd75072a024f2b9ad9c919bd849378373a7a8c13775f08f
+    home: https://www.foomo.org
+    icon: https://avatars.githubusercontent.com/u/889755?s=200&v=4
+    keywords:
+    - foomo
+    - crds
+    - envoy-gateway
+    name: envoy-gateway-policy-crds
+    sources:
+    - https://github.com/foomo/helm-charts
+    type: application
+    urls:
+    - https://github.com/foomo/helm-charts/releases/download/envoy-gateway-policy-crds-0.1.0/envoy-gateway-policy-crds-0.1.0.tgz
+    version: 0.1.0
+  external-secrets-crds:
+  - annotations:
+      artifacthub.io/links: |
+        - name: CRD Source
+          url: https://github.com/external-secrets/external-secrets/blob/v2.9.0/deploy/crds/bundle.yaml
+        - name: Chart Source
+          url: https://github.com/foomo/helm-charts/tree/main/charts/external-secrets-crds
+    apiVersion: v2
+    appVersion: v2.9.0
+    created: "2026-12-16T07:45:10.923088587Z"
+    description: External Secrets Operator Custom Resource Definitions
+    digest: 2e394ebd0a8581da580558934f431c8b8139e7678ea318d5415b74e20040002f
+    home: https://www.foomo.org
+    icon: https://avatars.githubusercontent.com/u/889755?s=200&v=4
+    keywords:
+    - foomo
+    - crds
+    - external-secrets
+    name: external-secrets-crds
+    sources:
+    - https://github.com/foomo/helm-charts
+    type: application
+    urls:
+    - https://github.com/foomo/helm-charts/releases/download/external-secrets-crds-0.1.0/external-secrets-crds-0.1.0.tgz
+    version: 0.1.0
+  gateway-api-crds:
+  - annotations:
+      artifacthub.io/links: |
+        - name: CRD Source
+          url: https://github.com/kubernetes-sigs/gateway-api/releases/tag/v1.5.1
+        - name: Chart Source
+          url: https://github.com/foomo/helm-charts/tree/main/charts/gateway-api-crds
+    apiVersion: v2
+    appVersion: v1.5.1
+    created: "2026-12-16T07:45:11.12684591Z"
+    description: Gateway API Custom Resource Definitions (standard channel)
+    digest: 4dad19e64463323f93316aa9076015822984443179f85612b1015d3cc6ded6f5
+    home: https://www.foomo.org
+    icon: https://avatars.githubusercontent.com/u/889755?s=200&v=4
+    keywords:
+    - foomo
+    - crds
+    - gateway-api
+    name: gateway-api-crds
+    sources:
+    - https://github.com/foomo/helm-charts
+    type: application
+    urls:
+    - https://github.com/foomo/helm-charts/releases/download/gateway-api-crds-0.1.0/gateway-api-crds-0.1.0.tgz
+    version: 0.1.0
   gateway-crds:
   - annotations:
       artifacthub.io/links: |
@@ -2055,6 +2183,31 @@ entries:
     type: application
     urls:
     - https://github.com/foomo/helm-charts/releases/download/gateway-crds-0.1.0/gateway-crds-0.1.0.tgz
+    version: 0.1.0
+  mongodb-kubernetes-crds:
+  - annotations:
+      artifacthub.io/links: |
+        - name: CRD Source
+          url: https://github.com/mongodb/helm-charts/tree/mongodb-kubernetes-1.10.0/charts/mongodb-kubernetes/crds
+        - name: Chart Source
+          url: https://github.com/foomo/helm-charts/tree/main/charts/mongodb-kubernetes-crds
+    apiVersion: v2
+    appVersion: 1.10.0
+    created: "2026-12-16T07:45:11.318067751Z"
+    description: MongoDB Controllers for Kubernetes Custom Resource Definitions
+    digest: 52987fcad0ac50ec93ea5ad82c716ff3dcd16c96cf2f163c8a3eb5eec75a00cd
+    home: https://www.foomo.org
+    icon: https://avatars.githubusercontent.com/u/889755?s=200&v=4
+    keywords:
+    - foomo
+    - crds
+    - mongodb
+    name: mongodb-kubernetes-crds
+    sources:
+    - https://github.com/foomo/helm-charts
+    type: application
+    urls:
+    - https://github.com/foomo/helm-charts/releases/download/mongodb-kubernetes-crds-0.1.0/mongodb-kubernetes-crds-0.1.0.tgz
     version: 0.1.0
   namespace:
   - annotations:
@@ -6607,4 +6760,4 @@ entries:
     urls:
     - https://github.com/foomo/helm-charts/releases/download/squadron-server-0.1.0/squadron-server-0.1.0.tgz
     version: 0.1.0
-generated: "2026-12-04T12:24:58.131417926Z"
+generated: "2026-12-16T07:45:11.751496438Z"
