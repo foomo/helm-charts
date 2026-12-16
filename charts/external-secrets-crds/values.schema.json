@@ -1,0 +1,221 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "additionalProperties": false,
+  "properties": {
+    "crds": {
+      "additionalProperties": false,
+      "description": "CRD settings",
+      "properties": {
+        "annotations": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "description": "Annotations added to every CRD. The default keeps the CRDs, and with them all custom resources, when the release is uninstalled.",
+          "properties": {
+            "helm.sh/resource-policy": {
+              "default": "keep",
+              "description": "Keep the CRDs on uninstall",
+              "title": "helm.sh/resource-policy",
+              "type": "string"
+            }
+          },
+          "required": [],
+          "title": "annotations",
+          "type": "object"
+        },
+        "createClusterExternalSecret": {
+          "default": true,
+          "description": "Install the ClusterExternalSecret CRD",
+          "title": "createClusterExternalSecret",
+          "type": "boolean"
+        },
+        "createClusterGenerator": {
+          "default": true,
+          "description": "Install the ClusterGenerator CRD",
+          "title": "createClusterGenerator",
+          "type": "boolean"
+        },
+        "createClusterPushSecret": {
+          "default": true,
+          "description": "Install the ClusterPushSecret CRD",
+          "title": "createClusterPushSecret",
+          "type": "boolean"
+        },
+        "createClusterSecretStore": {
+          "default": true,
+          "description": "Install the ClusterSecretStore CRD",
+          "title": "createClusterSecretStore",
+          "type": "boolean"
+        },
+        "createPushSecret": {
+          "default": true,
+          "description": "Install the PushSecret CRD",
+          "title": "createPushSecret",
+          "type": "boolean"
+        },
+        "createSecretStore": {
+          "default": true,
+          "description": "Install the SecretStore CRD",
+          "title": "createSecretStore",
+          "type": "boolean"
+        },
+        "generators": {
+          "additionalProperties": false,
+          "description": "Install the generator CRD per kind",
+          "properties": {
+            "ACRAccessToken": {
+              "default": true,
+              "description": "Install the ACRAccessToken generator CRD",
+              "title": "ACRAccessToken",
+              "type": "boolean"
+            },
+            "BeyondtrustWorkloadCredentialsDynamicSecret": {
+              "default": true,
+              "description": "Install the BeyondtrustWorkloadCredentialsDynamicSecret generator CRD",
+              "title": "BeyondtrustWorkloadCredentialsDynamicSecret",
+              "type": "boolean"
+            },
+            "CloudsmithAccessToken": {
+              "default": true,
+              "description": "Install the CloudsmithAccessToken generator CRD",
+              "title": "CloudsmithAccessToken",
+              "type": "boolean"
+            },
+            "ECRAuthorizationToken": {
+              "default": true,
+              "description": "Install the ECRAuthorizationToken generator CRD",
+              "title": "ECRAuthorizationToken",
+              "type": "boolean"
+            },
+            "Fake": {
+              "default": true,
+              "description": "Install the Fake generator CRD",
+              "title": "Fake",
+              "type": "boolean"
+            },
+            "GCRAccessToken": {
+              "default": true,
+              "description": "Install the GCRAccessToken generator CRD",
+              "title": "GCRAccessToken",
+              "type": "boolean"
+            },
+            "GithubAccessToken": {
+              "default": true,
+              "description": "Install the GithubAccessToken generator CRD",
+              "title": "GithubAccessToken",
+              "type": "boolean"
+            },
+            "GitlabDeployToken": {
+              "default": true,
+              "description": "Install the GitlabDeployToken generator CRD",
+              "title": "GitlabDeployToken",
+              "type": "boolean"
+            },
+            "Grafana": {
+              "default": true,
+              "description": "Install the Grafana generator CRD",
+              "title": "Grafana",
+              "type": "boolean"
+            },
+            "MFA": {
+              "default": true,
+              "description": "Install the MFA generator CRD",
+              "title": "MFA",
+              "type": "boolean"
+            },
+            "Password": {
+              "default": true,
+              "description": "Install the Password generator CRD",
+              "title": "Password",
+              "type": "boolean"
+            },
+            "QuayAccessToken": {
+              "default": true,
+              "description": "Install the QuayAccessToken generator CRD",
+              "title": "QuayAccessToken",
+              "type": "boolean"
+            },
+            "SSHKey": {
+              "default": true,
+              "description": "Install the SSHKey generator CRD",
+              "title": "SSHKey",
+              "type": "boolean"
+            },
+            "STSSessionToken": {
+              "default": true,
+              "description": "Install the STSSessionToken generator CRD",
+              "title": "STSSessionToken",
+              "type": "boolean"
+            },
+            "UUID": {
+              "default": true,
+              "description": "Install the UUID generator CRD",
+              "title": "UUID",
+              "type": "boolean"
+            },
+            "VaultDynamicSecret": {
+              "default": true,
+              "description": "Install the VaultDynamicSecret generator CRD",
+              "title": "VaultDynamicSecret",
+              "type": "boolean"
+            },
+            "Webhook": {
+              "default": true,
+              "description": "Install the Webhook generator CRD",
+              "title": "Webhook",
+              "type": "boolean"
+            }
+          },
+          "required": [],
+          "title": "generators",
+          "type": "object"
+        }
+      },
+      "required": [],
+      "title": "crds",
+      "type": "object"
+    },
+    "extraObjects": {
+      "additionalProperties": true,
+      "description": "Extra k8s manifests to deploy",
+      "required": [],
+      "title": "extraObjects",
+      "type": "object"
+    },
+    "fullnameOverride": {
+      "default": "",
+      "description": "Overrides the chart's computed fullname",
+      "title": "fullnameOverride",
+      "type": "string"
+    },
+    "global": {
+      "description": "Global values are values that can be accessed from any chart or subchart by exactly the same name.",
+      "required": [],
+      "title": "global",
+      "type": "object"
+    },
+    "nameOverride": {
+      "default": "",
+      "description": "Overrides the chart's name",
+      "title": "nameOverride",
+      "type": "string"
+    },
+    "rbac": {
+      "additionalProperties": false,
+      "description": "RBAC settings",
+      "properties": {
+        "aggregate": {
+          "default": true,
+          "description": "Create view/edit ClusterRoles that aggregate into the default view, edit and admin roles",
+          "title": "aggregate",
+          "type": "boolean"
+        }
+      },
+      "required": [],
+      "title": "rbac",
+      "type": "object"
+    }
+  },
+  "required": [],
+  "type": "object"
+}

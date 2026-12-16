@@ -1,0 +1,201 @@
+# yaml-language-server: $schema=values.schema.json
+
+# @schema
+# type: string
+# @schema
+# -- Overrides the chart's name
+# @section -- Overrides
+nameOverride: ''
+# @schema
+# type: string
+# @schema
+# -- Overrides the chart's computed fullname
+# @section -- Overrides
+fullnameOverride: ''
+
+# @schema
+# type: object
+# @schema
+# -- CRD settings
+# @section -- CRDs
+crds:
+  # @schema
+  # type: object
+  # additionalProperties:
+  #   type: string
+  # @schema
+  # -- Annotations added to every CRD. The default keeps the CRDs, and with them all custom resources, when the release is uninstalled.
+  # @section -- CRDs
+  annotations:
+    # @schema
+    # type: string
+    # required: false
+    # @schema
+    # -- Keep the CRDs on uninstall
+    # @section -- CRDs
+    helm.sh/resource-policy: keep
+  # @schema
+  # type: boolean
+  # @schema
+  # -- Install the ClusterExternalSecret CRD
+  # @section -- CRDs
+  createClusterExternalSecret: true
+  # @schema
+  # type: boolean
+  # @schema
+  # -- Install the ClusterSecretStore CRD
+  # @section -- CRDs
+  createClusterSecretStore: true
+  # @schema
+  # type: boolean
+  # @schema
+  # -- Install the SecretStore CRD
+  # @section -- CRDs
+  createSecretStore: true
+  # @schema
+  # type: boolean
+  # @schema
+  # -- Install the ClusterGenerator CRD
+  # @section -- CRDs
+  createClusterGenerator: true
+  # @schema
+  # type: boolean
+  # @schema
+  # -- Install the ClusterPushSecret CRD
+  # @section -- CRDs
+  createClusterPushSecret: true
+  # @schema
+  # type: boolean
+  # @schema
+  # -- Install the PushSecret CRD
+  # @section -- CRDs
+  createPushSecret: true
+  # @schema
+  # type: object
+  # @schema
+  # -- Install the generator CRD per kind
+  # @section -- CRDs
+  generators:
+    # @schema
+    # type: boolean
+    # @schema
+    # -- Install the ACRAccessToken generator CRD
+    # @section -- CRDs
+    ACRAccessToken: true
+    # @schema
+    # type: boolean
+    # @schema
+    # -- Install the BeyondtrustWorkloadCredentialsDynamicSecret generator CRD
+    # @section -- CRDs
+    BeyondtrustWorkloadCredentialsDynamicSecret: true
+    # @schema
+    # type: boolean
+    # @schema
+    # -- Install the CloudsmithAccessToken generator CRD
+    # @section -- CRDs
+    CloudsmithAccessToken: true
+    # @schema
+    # type: boolean
+    # @schema
+    # -- Install the ECRAuthorizationToken generator CRD
+    # @section -- CRDs
+    ECRAuthorizationToken: true
+    # @schema
+    # type: boolean
+    # @schema
+    # -- Install the Fake generator CRD
+    # @section -- CRDs
+    Fake: true
+    # @schema
+    # type: boolean
+    # @schema
+    # -- Install the GCRAccessToken generator CRD
+    # @section -- CRDs
+    GCRAccessToken: true
+    # @schema
+    # type: boolean
+    # @schema
+    # -- Install the GithubAccessToken generator CRD
+    # @section -- CRDs
+    GithubAccessToken: true
+    # @schema
+    # type: boolean
+    # @schema
+    # -- Install the GitlabDeployToken generator CRD
+    # @section -- CRDs
+    GitlabDeployToken: true
+    # @schema
+    # type: boolean
+    # @schema
+    # -- Install the Grafana generator CRD
+    # @section -- CRDs
+    Grafana: true
+    # @schema
+    # type: boolean
+    # @schema
+    # -- Install the MFA generator CRD
+    # @section -- CRDs
+    MFA: true
+    # @schema
+    # type: boolean
+    # @schema
+    # -- Install the Password generator CRD
+    # @section -- CRDs
+    Password: true
+    # @schema
+    # type: boolean
+    # @schema
+    # -- Install the QuayAccessToken generator CRD
+    # @section -- CRDs
+    QuayAccessToken: true
+    # @schema
+    # type: boolean
+    # @schema
+    # -- Install the SSHKey generator CRD
+    # @section -- CRDs
+    SSHKey: true
+    # @schema
+    # type: boolean
+    # @schema
+    # -- Install the STSSessionToken generator CRD
+    # @section -- CRDs
+    STSSessionToken: true
+    # @schema
+    # type: boolean
+    # @schema
+    # -- Install the UUID generator CRD
+    # @section -- CRDs
+    UUID: true
+    # @schema
+    # type: boolean
+    # @schema
+    # -- Install the VaultDynamicSecret generator CRD
+    # @section -- CRDs
+    VaultDynamicSecret: true
+    # @schema
+    # type: boolean
+    # @schema
+    # -- Install the Webhook generator CRD
+    # @section -- CRDs
+    Webhook: true
+
+# @schema
+# type: object
+# @schema
+# -- RBAC settings
+# @section -- RBAC
+rbac:
+  # @schema
+  # type: boolean
+  # @schema
+  # -- Create view/edit ClusterRoles that aggregate into the default view, edit and admin roles
+  # @section -- RBAC
+  aggregate: true
+
+# @schema
+# type: object
+# additionalProperties: true
+# @schema
+# -- Extra k8s manifests to deploy
+# @section -- General
+extraObjects: {}

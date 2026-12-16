@@ -1,0 +1,21 @@
+apiVersion: v2
+type: application
+name: external-secrets-crds
+description: External Secrets Operator Custom Resource Definitions
+icon: https://avatars.githubusercontent.com/u/889755?s=200&v=4
+home: https://www.foomo.org
+keywords:
+  - foomo
+  - crds
+  - external-secrets
+sources:
+  - https://github.com/foomo/helm-charts
+annotations:
+  "artifacthub.io/links": |
+    - name: CRD Source
+      url: https://github.com/external-secrets/external-secrets/blob/v2.9.0/deploy/crds/bundle.yaml
+    - name: Chart Source
+      url: https://github.com/foomo/helm-charts/tree/main/charts/external-secrets-crds
+
+version: 1.0.0
+appVersion: v2.9.0
