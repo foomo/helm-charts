@@ -199,6 +199,36 @@ entries:
   - annotations:
       artifacthub.io/links: |
         - name: Chart Source
+          url: https://github.com/foomo/helm-charts/tree/main/charts/beam
+        - name: Pinniped Chart Source
+          url: https://github.com/bitnami/charts/tree/main/bitnami/pinniped/
+    apiVersion: v2
+    appVersion: 0.6.16
+    created: "2026-12-28T10:25:21.629317238Z"
+    dependencies:
+    - alias: pinniped
+      condition: pinniped.enabled
+      name: pinniped
+      repository: oci://registry-1.docker.io/bitnamicharts
+      version: 2.4.23
+    description: Secure infrastructure access
+    digest: c8f6fe563ff6a8abe8df07fc38c1b6ea3b201bcd471eef46ebb688fd4abc6f60
+    home: https://www.foomo.org
+    icon: https://avatars.githubusercontent.com/u/889755?s=200&v=4
+    keywords:
+    - foomo
+    - pinniped
+    - cloudflared
+    name: beam
+    sources:
+    - https://github.com/foomo/helm-charts
+    type: application
+    urls:
+    - https://github.com/foomo/helm-charts/releases/download/beam-0.6.16/beam-0.6.16.tgz
+    version: 0.6.16
+  - annotations:
+      artifacthub.io/links: |
+        - name: Chart Source
           url: https://github.com/foomo/helm-chartstree/main/charts/beam
         - name: Pinniped Chart Source
           url: https://github.com/bitnami/charts/tree/main/bitnami/pinniped/
@@ -1267,6 +1297,31 @@ entries:
   - annotations:
       artifacthub.io/links: |
         - name: CRD Source
+          url: https://github.com/cloudnative-pg/charts/blob/cloudnative-pg-v0.30.0/charts/cloudnative-pg/templates/crds/crds.yaml
+        - name: Chart Source
+          url: https://github.com/foomo/helm-charts/tree/main/charts/cloudnative-pg-crds
+    apiVersion: v2
+    appVersion: 0.30.0
+    created: "2026-12-28T10:25:21.853135536Z"
+    description: CloudNativePG Custom Resource Definitions
+    digest: 5baed1cea1925cb35977a001387d94cf4cd9c5fa71c9fe8aa62864303567a645
+    home: https://www.foomo.org
+    icon: https://avatars.githubusercontent.com/u/889755?s=200&v=4
+    keywords:
+    - foomo
+    - crds
+    - cloudnative-pg
+    - postgresql
+    name: cloudnative-pg-crds
+    sources:
+    - https://github.com/foomo/helm-charts
+    type: application
+    urls:
+    - https://github.com/foomo/helm-charts/releases/download/cloudnative-pg-crds-0.2.0/cloudnative-pg-crds-0.2.0.tgz
+    version: 0.2.0
+  - annotations:
+      artifacthub.io/links: |
+        - name: CRD Source
           url: https://github.com/cloudnative-pg/charts/blob/cloudnative-pg-v0.29.0/charts/cloudnative-pg/templates/crds/crds.yaml
         - name: Chart Source
           url: https://github.com/foomo/helm-charts/tree/main/charts/cloudnative-pg-crds
@@ -2025,6 +2080,31 @@ entries:
   - annotations:
       artifacthub.io/links: |
         - name: CRD Source
+          url: https://github.com/envoyproxy/gateway/tree/v1.10.1/charts/gateway-crds-helm
+        - name: Chart Source
+          url: https://github.com/foomo/helm-charts/tree/main/charts/envoy-gateway-crds
+    apiVersion: v2
+    appVersion: v1.10.1
+    created: "2026-12-28T10:25:22.071547965Z"
+    description: Envoy Gateway core Custom Resource Definitions (Backend, EnvoyProxy,
+      HTTPRouteFilter)
+    digest: 48afbef8536416b5c61dc4dd05347694fb4e1c926bc1df22863fed0b6da4ac16
+    home: https://www.foomo.org
+    icon: https://avatars.githubusercontent.com/u/889755?s=200&v=4
+    keywords:
+    - foomo
+    - crds
+    - envoy-gateway
+    name: envoy-gateway-crds
+    sources:
+    - https://github.com/foomo/helm-charts
+    type: application
+    urls:
+    - https://github.com/foomo/helm-charts/releases/download/envoy-gateway-crds-0.2.0/envoy-gateway-crds-0.2.0.tgz
+    version: 0.2.0
+  - annotations:
+      artifacthub.io/links: |
+        - name: CRD Source
           url: https://github.com/envoyproxy/gateway/tree/v1.8.3/charts/gateway-crds-helm
         - name: Chart Source
           url: https://github.com/foomo/helm-charts/tree/main/charts/envoy-gateway-crds
@@ -2048,6 +2128,31 @@ entries:
     - https://github.com/foomo/helm-charts/releases/download/envoy-gateway-crds-0.1.0/envoy-gateway-crds-0.1.0.tgz
     version: 0.1.0
   envoy-gateway-policy-crds:
+  - annotations:
+      artifacthub.io/links: |
+        - name: CRD Source
+          url: https://github.com/envoyproxy/gateway/tree/v1.10.1/charts/gateway-crds-helm
+        - name: Chart Source
+          url: https://github.com/foomo/helm-charts/tree/main/charts/envoy-gateway-policy-crds
+    apiVersion: v2
+    appVersion: v1.10.1
+    created: "2026-12-28T10:25:22.330910443Z"
+    description: Envoy Gateway policy Custom Resource Definitions (BackendTrafficPolicy,
+      ClientTrafficPolicy, EnvoyExtensionPolicy, EnvoyPatchPolicy, SecurityPolicy)
+    digest: b7fa6a35c2bc45c206a0f020e1fceef570c7dea331cc58bb941810f1b4f0f162
+    home: https://www.foomo.org
+    icon: https://avatars.githubusercontent.com/u/889755?s=200&v=4
+    keywords:
+    - foomo
+    - crds
+    - envoy-gateway
+    name: envoy-gateway-policy-crds
+    sources:
+    - https://github.com/foomo/helm-charts
+    type: application
+    urls:
+    - https://github.com/foomo/helm-charts/releases/download/envoy-gateway-policy-crds-0.2.0/envoy-gateway-policy-crds-0.2.0.tgz
+    version: 0.2.0
   - annotations:
       artifacthub.io/links: |
         - name: CRD Source
@@ -2077,6 +2182,30 @@ entries:
   - annotations:
       artifacthub.io/links: |
         - name: CRD Source
+          url: https://github.com/external-secrets/external-secrets/blob/v2.15.0/deploy/crds/bundle.yaml
+        - name: Chart Source
+          url: https://github.com/foomo/helm-charts/tree/main/charts/external-secrets-crds
+    apiVersion: v2
+    appVersion: v2.15.0
+    created: "2026-12-28T10:25:22.547980509Z"
+    description: External Secrets Operator Custom Resource Definitions
+    digest: 81a21b529274b78bb95e47cdc640924b1dffe0900fe07c1aefc35a9c0d9d6909
+    home: https://www.foomo.org
+    icon: https://avatars.githubusercontent.com/u/889755?s=200&v=4
+    keywords:
+    - foomo
+    - crds
+    - external-secrets
+    name: external-secrets-crds
+    sources:
+    - https://github.com/foomo/helm-charts
+    type: application
+    urls:
+    - https://github.com/foomo/helm-charts/releases/download/external-secrets-crds-0.2.0/external-secrets-crds-0.2.0.tgz
+    version: 0.2.0
+  - annotations:
+      artifacthub.io/links: |
+        - name: CRD Source
           url: https://github.com/external-secrets/external-secrets/blob/v2.9.0/deploy/crds/bundle.yaml
         - name: Chart Source
           url: https://github.com/foomo/helm-charts/tree/main/charts/external-secrets-crds
@@ -2102,6 +2231,30 @@ entries:
   - annotations:
       artifacthub.io/links: |
         - name: CRD Source
+          url: https://github.com/kubernetes-sigs/gateway-api/releases/tag/v1.7.1
+        - name: Chart Source
+          url: https://github.com/foomo/helm-charts/tree/main/charts/gateway-api-crds
+    apiVersion: v2
+    appVersion: v1.7.1
+    created: "2026-12-28T10:25:22.745750923Z"
+    description: Gateway API Custom Resource Definitions (standard channel)
+    digest: a41b40c321fd7d9976984161486c1d3e5c6627091560c368f9b1ed2c10627bfb
+    home: https://www.foomo.org
+    icon: https://avatars.githubusercontent.com/u/889755?s=200&v=4
+    keywords:
+    - foomo
+    - crds
+    - gateway-api
+    name: gateway-api-crds
+    sources:
+    - https://github.com/foomo/helm-charts
+    type: application
+    urls:
+    - https://github.com/foomo/helm-charts/releases/download/gateway-api-crds-0.2.0/gateway-api-crds-0.2.0.tgz
+    version: 0.2.0
+  - annotations:
+      artifacthub.io/links: |
+        - name: CRD Source
           url: https://github.com/kubernetes-sigs/gateway-api/releases/tag/v1.5.1
         - name: Chart Source
           url: https://github.com/foomo/helm-charts/tree/main/charts/gateway-api-crds
@@ -2124,6 +2277,29 @@ entries:
     - https://github.com/foomo/helm-charts/releases/download/gateway-api-crds-0.1.0/gateway-api-crds-0.1.0.tgz
     version: 0.1.0
   gateway-crds:
+  - annotations:
+      artifacthub.io/links: |
+        - name: CRD Source
+          url: https://github.com/foomo/gateway
+        - name: Chart Source
+          url: https://github.com/foomo/helm-charts/tree/main/charts/gateway-crds
+    apiVersion: v2
+    appVersion: 0.2.1
+    created: "2026-12-28T10:25:22.983711098Z"
+    description: Foomo Gateway Custom Resource Definition Chart
+    digest: c605c9579183a47ef42606814c2d8bef6a060ed8087ef3d0f4fee394bafc5eef
+    home: https://www.foomo.org
+    icon: https://avatars.githubusercontent.com/u/889755?s=200&v=4
+    keywords:
+    - foomo
+    - gateway
+    name: gateway-crds
+    sources:
+    - https://github.com/foomo/helm-charts
+    type: application
+    urls:
+    - https://github.com/foomo/helm-charts/releases/download/gateway-crds-1.0.1/gateway-crds-1.0.1.tgz
+    version: 1.0.1
   - annotations:
       artifacthub.io/links: |
         - name: CRD Source
@@ -2214,6 +2390,31 @@ entries:
   - annotations:
       artifacthub.io/links: |
         - name: CRD Source
+          url: https://github.com/grafana/grafana-operator/tree/v5.26.0/deploy/helm/grafana-operator/files/crds
+        - name: Chart Source
+          url: https://github.com/foomo/helm-charts/tree/main/charts/grafana-operator-crds
+    apiVersion: v2
+    appVersion: v5.26.0
+    created: "2026-12-28T10:25:23.176642954Z"
+    description: Grafana Operator Custom Resource Definitions
+    digest: cc4c42b9b66d74c00dc0dc3d08be633397578b63e45df7de4c0b7457dbd94742
+    home: https://www.foomo.org
+    icon: https://avatars.githubusercontent.com/u/889755?s=200&v=4
+    keywords:
+    - foomo
+    - crds
+    - grafana
+    - grafana-operator
+    name: grafana-operator-crds
+    sources:
+    - https://github.com/foomo/helm-charts
+    type: application
+    urls:
+    - https://github.com/foomo/helm-charts/releases/download/grafana-operator-crds-0.2.0/grafana-operator-crds-0.2.0.tgz
+    version: 0.2.0
+  - annotations:
+      artifacthub.io/links: |
+        - name: CRD Source
           url: https://github.com/grafana/grafana-operator/tree/v5.25.0/deploy/helm/grafana-operator/files/crds
         - name: Chart Source
           url: https://github.com/foomo/helm-charts/tree/main/charts/grafana-operator-crds
@@ -2237,6 +2438,30 @@ entries:
     - https://github.com/foomo/helm-charts/releases/download/grafana-operator-crds-0.1.0/grafana-operator-crds-0.1.0.tgz
     version: 0.1.0
   mongodb-kubernetes-crds:
+  - annotations:
+      artifacthub.io/links: |
+        - name: CRD Source
+          url: https://github.com/mongodb/helm-charts/tree/mongodb-kubernetes-1.17.0/charts/mongodb-kubernetes/crds
+        - name: Chart Source
+          url: https://github.com/foomo/helm-charts/tree/main/charts/mongodb-kubernetes-crds
+    apiVersion: v2
+    appVersion: 1.17.0
+    created: "2026-12-28T10:25:23.362418484Z"
+    description: MongoDB Controllers for Kubernetes Custom Resource Definitions
+    digest: 2b9bad5f20b9c8c01dbab8c18136b825268fe8e2162ac10dbfc5381bfb1e26e8
+    home: https://www.foomo.org
+    icon: https://avatars.githubusercontent.com/u/889755?s=200&v=4
+    keywords:
+    - foomo
+    - crds
+    - mongodb
+    name: mongodb-kubernetes-crds
+    sources:
+    - https://github.com/foomo/helm-charts
+    type: application
+    urls:
+    - https://github.com/foomo/helm-charts/releases/download/mongodb-kubernetes-crds-0.2.0/mongodb-kubernetes-crds-0.2.0.tgz
+    version: 0.2.0
   - annotations:
       artifacthub.io/links: |
         - name: CRD Source
@@ -6812,4 +7037,4 @@ entries:
     urls:
     - https://github.com/foomo/helm-charts/releases/download/squadron-server-0.1.0/squadron-server-0.1.0.tgz
     version: 0.1.0
-generated: "2026-12-16T08:19:30.587335375Z"
+generated: "2026-12-28T10:25:23.363023645Z"
