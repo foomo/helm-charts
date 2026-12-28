@@ -70,6 +70,12 @@
           "description": "Install the VoyageAI CRD. Disable only if the operator does not watch it (operator.watchedResources, operator.enableClusterMongoDBRoles, multiCluster)",
           "title": "createVoyageAI",
           "type": "boolean"
+        },
+        "createVoyageRouter": {
+          "default": true,
+          "description": "Install the VoyageRouter CRD. Disable only if the operator does not watch it (operator.watchedResources, operator.enableClusterMongoDBRoles, multiCluster)",
+          "title": "createVoyageRouter",
+          "type": "boolean"
         }
       },
       "required": [],

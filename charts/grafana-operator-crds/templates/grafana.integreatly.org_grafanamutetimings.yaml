@@ -5,7 +5,7 @@ metadata:
   name: grafanamutetimings.grafana.integreatly.org
   labels:
     {{- include "grafana-operator.crds.labels" . | nindent 4 }}
-  {{- with merge (dict) (.Values.crds.annotations | default dict) (dict "controller-gen.kubebuilder.io/version" "v0.21.0") }}
+  {{- with merge (dict) (.Values.crds.annotations | default dict) (dict "controller-gen.kubebuilder.io/version" "v0.23.0") }}
   annotations:
     {{- toYaml . | nindent 4 }}
   {{- end }}

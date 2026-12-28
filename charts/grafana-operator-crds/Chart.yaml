@@ -14,9 +14,9 @@ sources:
 annotations:
   "artifacthub.io/links": |
     - name: CRD Source
-      url: https://github.com/grafana/grafana-operator/tree/v5.25.0/deploy/helm/grafana-operator/files/crds
+      url: https://github.com/grafana/grafana-operator/tree/v5.26.0/deploy/helm/grafana-operator/files/crds
     - name: Chart Source
       url: https://github.com/foomo/helm-charts/tree/main/charts/grafana-operator-crds
 
-version: 0.1.0
-appVersion: v5.25.0
+version: 0.2.0
+appVersion: v5.26.0

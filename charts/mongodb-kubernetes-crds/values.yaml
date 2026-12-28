@@ -82,6 +82,12 @@ crds:
   # -- Install the VoyageAI CRD. Disable only if the operator does not watch it (operator.watchedResources, operator.enableClusterMongoDBRoles, multiCluster)
   # @section -- CRDs
   createVoyageAI: true
+  # @schema
+  # type: boolean
+  # @schema
+  # -- Install the VoyageRouter CRD. Disable only if the operator does not watch it (operator.watchedResources, operator.enableClusterMongoDBRoles, multiCluster)
+  # @section -- CRDs
+  createVoyageRouter: true
 
 
 # @schema

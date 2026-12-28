@@ -61,9 +61,21 @@ crds:
   # @schema
   # type: boolean
   # @schema
+  # -- Install the TCPRoute CRD. Optional in the Gateway API spec; check that your controller tolerates its absence
+  # @section -- CRDs
+  createTCPRoute: true
+  # @schema
+  # type: boolean
+  # @schema
   # -- Install the TLSRoute CRD. Optional in the Gateway API spec; check that your controller tolerates its absence (Envoy Gateway requires it)
   # @section -- CRDs
   createTLSRoute: true
+  # @schema
+  # type: boolean
+  # @schema
+  # -- Install the UDPRoute CRD. Optional in the Gateway API spec; check that your controller tolerates its absence
+  # @section -- CRDs
+  createUDPRoute: true
 
 
 # @schema
@@ -75,7 +87,7 @@ safeUpgrades:
   # @schema
   # type: boolean
   # @schema
-  # -- Install the ValidatingAdmissionPolicy and binding that block experimental CRDs on top of standard ones and downgrades below v1.5.0
+  # -- Install the ValidatingAdmissionPolicy and binding that block experimental CRDs on top of standard ones and downgrades below v1.7.0
   # @section -- Safe Upgrades
   enabled: true
 

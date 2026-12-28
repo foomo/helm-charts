@@ -5,7 +5,7 @@ metadata:
   name: clusterimagecatalogs.postgresql.cnpg.io
   labels:
     {{- include "cloudnative-pg.crds.labels" . | nindent 4 }}
-  {{- with merge (dict) (.Values.crds.annotations | default dict) (dict "controller-gen.kubebuilder.io/version" "v0.21.0") }}
+  {{- with merge (dict) (.Values.crds.annotations | default dict) (dict) }}
   annotations:
     {{- toYaml . | nindent 4 }}
   {{- end }}

@@ -13,9 +13,9 @@ sources:
 annotations:
   "artifacthub.io/links": |
     - name: CRD Source
-      url: https://github.com/kubernetes-sigs/gateway-api/releases/tag/v1.5.1
+      url: https://github.com/kubernetes-sigs/gateway-api/releases/tag/v1.7.1
     - name: Chart Source
       url: https://github.com/foomo/helm-charts/tree/main/charts/gateway-api-crds
 
-version: 0.1.0
-appVersion: v1.5.1
+version: 0.2.0
+appVersion: v1.7.1

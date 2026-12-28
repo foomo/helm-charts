@@ -16,5 +16,5 @@ annotations:
     - name: Chart Source
       url: https://github.com/foomo/helm-charts/tree/main/charts/gateway-crds
 
-version: 1.0.0
-appVersion: 0.1.1
+version: 1.0.1
+appVersion: 0.2.1
