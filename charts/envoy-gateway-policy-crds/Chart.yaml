@@ -13,9 +13,9 @@ sources:
 annotations:
   "artifacthub.io/links": |
     - name: CRD Source
-      url: https://github.com/envoyproxy/gateway/tree/v1.8.3/charts/gateway-crds-helm
+      url: https://github.com/envoyproxy/gateway/tree/v1.10.1/charts/gateway-crds-helm
     - name: Chart Source
       url: https://github.com/foomo/helm-charts/tree/main/charts/envoy-gateway-policy-crds
 
-version: 0.1.0
-appVersion: v1.8.3
+version: 0.2.0
+appVersion: v1.10.1

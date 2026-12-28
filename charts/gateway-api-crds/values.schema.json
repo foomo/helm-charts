@@ -47,10 +47,22 @@
           "title": "createReferenceGrant",
           "type": "boolean"
         },
+        "createTCPRoute": {
+          "default": true,
+          "description": "Install the TCPRoute CRD. Optional in the Gateway API spec; check that your controller tolerates its absence",
+          "title": "createTCPRoute",
+          "type": "boolean"
+        },
         "createTLSRoute": {
           "default": true,
           "description": "Install the TLSRoute CRD. Optional in the Gateway API spec; check that your controller tolerates its absence (Envoy Gateway requires it)",
           "title": "createTLSRoute",
+          "type": "boolean"
+        },
+        "createUDPRoute": {
+          "default": true,
+          "description": "Install the UDPRoute CRD. Optional in the Gateway API spec; check that your controller tolerates its absence",
+          "title": "createUDPRoute",
           "type": "boolean"
         }
       },
@@ -89,7 +101,7 @@
       "properties": {
         "enabled": {
           "default": true,
-          "description": "Install the ValidatingAdmissionPolicy and binding that block experimental CRDs on top of standard ones and downgrades below v1.5.0",
+          "description": "Install the ValidatingAdmissionPolicy and binding that block experimental CRDs on top of standard ones and downgrades below v1.7.0",
           "title": "enabled",
           "type": "boolean"
         }

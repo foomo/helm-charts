@@ -5,7 +5,7 @@ metadata:
   name: gatewayclasses.gateway.networking.k8s.io
   labels:
     {{- include "gateway-api.crds.labels" . | nindent 4 }}
-  {{- with merge (dict) (.Values.crds.annotations | default dict) (dict "api-approved.kubernetes.io" "https://github.com/kubernetes-sigs/gateway-api/pull/4530" "gateway.networking.k8s.io/bundle-version" "v1.5.1" "gateway.networking.k8s.io/channel" "standard") }}
+  {{- with merge (dict) (.Values.crds.annotations | default dict) (dict "api-approved.kubernetes.io" "https://github.com/kubernetes-sigs/gateway-api/pull/5371" "gateway.networking.k8s.io/bundle-version" "v1.7.1" "gateway.networking.k8s.io/channel" "standard") }}
   annotations:
     {{- toYaml . | nindent 4 }}
   {{- end }}
@@ -57,6 +57,9 @@ spec:
           Gateway is not deleted while in use.
 
           GatewayClass is a Cluster level resource.
+
+          A GatewayClass name SHOULD be compliant with RFC 1035, consisting of a maximum of 63 lower case alphanumeric
+          characters or hyphens ('-'), and MUST start and end with an alphanumeric character.
         properties:
           apiVersion:
             description: |-
@@ -93,7 +96,7 @@ spec:
                 pattern: ^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*\/[A-Za-z0-9\/\-._~%!$&'()*+,;=:]+$
                 type: string
                 x-kubernetes-validations:
-                - message: Value is immutable
+                - message: field is immutable
                   rule: self == oldSelf
               description:
                 description: Description helps describe a GatewayClass with more details.
@@ -337,7 +340,7 @@ spec:
                 pattern: ^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*\/[A-Za-z0-9\/\-._~%!$&'()*+,;=:]+$
                 type: string
                 x-kubernetes-validations:
-                - message: Value is immutable
+                - message: field is immutable
                   rule: self == oldSelf
               description:
                 description: Description helps describe a GatewayClass with more details.
@@ -510,9 +513,3 @@ spec:
     storage: false
     subresources:
       status: {}
-status:
-  acceptedNames:
-    kind: ""
-    plural: ""
-  conditions: null
-  storedVersions: null

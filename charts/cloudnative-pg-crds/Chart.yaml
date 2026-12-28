@@ -14,9 +14,9 @@ sources:
 annotations:
   "artifacthub.io/links": |
     - name: CRD Source
-      url: https://github.com/cloudnative-pg/charts/blob/cloudnative-pg-v0.29.0/charts/cloudnative-pg/templates/crds/crds.yaml
+      url: https://github.com/cloudnative-pg/charts/blob/cloudnative-pg-v0.30.0/charts/cloudnative-pg/templates/crds/crds.yaml
     - name: Chart Source
       url: https://github.com/foomo/helm-charts/tree/main/charts/cloudnative-pg-crds
 
-version: 0.1.0
-appVersion: 0.29.0
+version: 0.2.0
+appVersion: 0.30.0
