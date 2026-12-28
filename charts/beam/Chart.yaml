@@ -13,7 +13,7 @@ sources:
 annotations:
   "artifacthub.io/links": |
     - name: Chart Source
-      url: https://github.com/foomo/helm-chartstree/main/charts/beam
+      url: https://github.com/foomo/helm-charts/tree/main/charts/beam
     - name: Pinniped Chart Source
       url: https://github.com/bitnami/charts/tree/main/bitnami/pinniped/
 dependencies:
@@ -23,5 +23,5 @@ dependencies:
     version: 2.4.23
     repository: "oci://registry-1.docker.io/bitnamicharts"
     condition: pinniped.enabled
-version: 0.6.15
-appVersion: 0.6.15
+version: 0.6.16
+appVersion: 0.6.16
